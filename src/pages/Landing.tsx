@@ -30,7 +30,10 @@ export function Landing() {
           ))}
         </div>
 
-        <h1 className="glow mt-6 text-4xl tracking-[0.3em] sm:text-5xl">{SITE.name}</h1>
+        <h1 className="glow mt-6 text-4xl tracking-[0.3em] sm:text-5xl">
+          {SITE.name.slice(0, -1)}
+          <span className="text-construct">{SITE.name.slice(-1)}</span>
+        </h1>
         <p className="mt-3 text-sm text-phosphor/70">
           The Matrix has you. This console watches it back.
         </p>
