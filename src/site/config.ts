@@ -24,6 +24,6 @@ export const SITE = {
   copyrightStartYear: 2026,
   /** Terminal black (`--color-terminal`) — browser chrome + manifest. */
   themeColor: '#020604',
-  /** Social preview: 1200×630 PNG under public/. */
-  ogImage: { path: 'og-image.png', width: 1200, height: 630, alt: 'The ConStyx wordmark over green digital rain' },
+  /** Social preview: 1280×640 JPEG under public/. */
+  ogImage: { path: 'og-image.jpg', width: 1280, height: 640, type: 'image/jpeg', alt: 'The ConStyx wordmark over green digital rain' },
 } as const;

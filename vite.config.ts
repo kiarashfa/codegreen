@@ -109,6 +109,7 @@ function headBlock(base: string, page: PageMeta, opts: { noindex?: boolean } = {
     `<meta property="og:image" content="${image}" />`,
     `<meta property="og:image:width" content="${SITE.ogImage.width}" />`,
     `<meta property="og:image:height" content="${SITE.ogImage.height}" />`,
+    `<meta property="og:image:type" content="${SITE.ogImage.type}" />`,
     `<meta property="og:image:alt" content="${imageAlt}" />`,
     '<meta name="twitter:card" content="summary_large_image" />',
     `<meta name="twitter:title" content="${title}" />`,
