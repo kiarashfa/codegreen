@@ -11,7 +11,7 @@ import { GLSL_PRELUDE } from '../../engine/prelude';
  * Turn around (+Z) for the curtain wall: two backlit window washers working
  * heavy soap arcs on the glass, a hazy backlit city beyond.
  *
- * Real CC0 photo textures (Poly Haven, see textures.ts / ATTRIBUTION.md) carry
+ * Real CC0 photo textures (Poly Haven, see textures.ts / THIRD_PARTY.md) carry
  * the partition weave, the desk wood-edge/valance veneer, and the carpet.
  *
  * Whole frame graded to the film's dim, desaturated teal-green office light

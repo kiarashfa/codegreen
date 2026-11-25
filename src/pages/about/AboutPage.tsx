@@ -115,7 +115,7 @@ export function AboutPage() {
               <p>
                 Real-world textures come from Poly Haven (CC0). Every third-party asset and
                 technique is credited in{' '}
-                <External href={`${SITE.repoUrl}/blob/main/ATTRIBUTION.md`}>ATTRIBUTION.md</External>.
+                <External href={`${SITE.repoUrl}/blob/main/THIRD_PARTY.md`}>THIRD_PARTY.md</External>.
               </p>
               <p className="text-phosphor/55">
                 <em>The Matrix</em> and all related characters, names, and imagery are ©
