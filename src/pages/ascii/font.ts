@@ -365,7 +365,7 @@ const RAW: Record<string, string> = {
 .....
 .....
 .....`,
-  '_': `
+  _: `
 .....
 .....
 .....
@@ -526,7 +526,13 @@ export const FONT: Record<string, boolean[][]> = Object.fromEntries(
     art
       .replace(/^\n/, '')
       .split('\n')
-      .map((row) => row.padEnd(GLYPH_WIDTH, '.').slice(0, GLYPH_WIDTH).split('').map((c) => c === '#')),
+      .map((row) =>
+        row
+          .padEnd(GLYPH_WIDTH, '.')
+          .slice(0, GLYPH_WIDTH)
+          .split('')
+          .map((c) => c === '#'),
+      ),
   ]),
 );
 

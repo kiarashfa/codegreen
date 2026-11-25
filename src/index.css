@@ -1,6 +1,6 @@
-@import "tailwindcss";
+@import 'tailwindcss';
 /* Self-hosted Share Tech Mono (latin, 400) — the only web font. */
-@import "@fontsource/share-tech-mono/latin-400.css";
+@import '@fontsource/share-tech-mono/latin-400.css';
 
 @theme {
   /* Near-black terminal base */
@@ -18,8 +18,8 @@
   --color-ink-soft: #47564f;
   --color-loaded: #067a3e;
 
-  --font-terminal: "Share Tech Mono", "Cascadia Mono", Consolas, ui-monospace,
-    "MS Gothic", monospace;
+  --font-terminal:
+    'Share Tech Mono', 'Cascadia Mono', Consolas, ui-monospace, 'MS Gothic', monospace;
 }
 
 @layer base {
@@ -39,7 +39,9 @@
 
 /* Soft phosphor bloom for headings and key labels. */
 .glow {
-  text-shadow: 0 0 8px rgb(0 255 65 / 0.55), 0 0 24px rgb(0 255 65 / 0.25);
+  text-shadow:
+    0 0 8px rgb(0 255 65 / 0.55),
+    0 0 24px rgb(0 255 65 / 0.25);
 }
 
 /*
@@ -47,18 +49,15 @@
  * Pure CSS backgrounds — no animation, no repaint cost.
  */
 .crt-overlay {
-  background-image: repeating-linear-gradient(
+  background-image:
+    repeating-linear-gradient(
       0deg,
       rgb(0 0 0 / 0.18) 0px,
       rgb(0 0 0 / 0.18) 1px,
       transparent 1px,
       transparent 3px
     ),
-    radial-gradient(
-      ellipse at center,
-      transparent 58%,
-      rgb(0 0 0 / 0.5) 100%
-    );
+    radial-gradient(ellipse at center, transparent 58%, rgb(0 0 0 / 0.5) 100%);
 }
 
 /*
@@ -67,7 +66,8 @@
  */
 .construct-void {
   background-color: var(--color-construct);
-  background-image: linear-gradient(rgb(16 32 26 / 0.05) 1px, transparent 1px),
+  background-image:
+    linear-gradient(rgb(16 32 26 / 0.05) 1px, transparent 1px),
     linear-gradient(90deg, rgb(16 32 26 / 0.05) 1px, transparent 1px);
   background-size: 28px 28px;
 }
@@ -78,11 +78,21 @@
 }
 
 @keyframes fall-shake {
-  0% { transform: translate(0, 0); }
-  25% { transform: translate(-7px, 5px); }
-  50% { transform: translate(6px, -4px); }
-  75% { transform: translate(-4px, -6px); }
-  100% { transform: translate(5px, 6px); }
+  0% {
+    transform: translate(0, 0);
+  }
+  25% {
+    transform: translate(-7px, 5px);
+  }
+  50% {
+    transform: translate(6px, -4px);
+  }
+  75% {
+    transform: translate(-4px, -6px);
+  }
+  100% {
+    transform: translate(5px, 6px);
+  }
 }
 
 /* Blinking block cursor for terminal prompts. */
@@ -91,6 +101,12 @@
 }
 
 @keyframes cursor-blink {
-  0%, 49% { opacity: 1; }
-  50%, 100% { opacity: 0; }
+  0%,
+  49% {
+    opacity: 1;
+  }
+  50%,
+  100% {
+    opacity: 0;
+  }
 }

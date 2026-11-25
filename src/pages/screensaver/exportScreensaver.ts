@@ -72,7 +72,11 @@ ${rainEngineScript}
 
 /** Generate and download the standalone screensaver for `config`. */
 export function downloadScreensaver(config: RainConfig): void {
-  downloadTextFile('constyx-screensaver.html', buildScreensaverHtml(config), 'text/html;charset=utf-8');
+  downloadTextFile(
+    'constyx-screensaver.html',
+    buildScreensaverHtml(config),
+    'text/html;charset=utf-8',
+  );
 }
 
 /** Approximate exported file size in KB, for the UI's export hint. */

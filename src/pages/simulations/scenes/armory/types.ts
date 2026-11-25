@@ -1,10 +1,4 @@
-export type WeaponCategory =
-  | 'pistols'
-  | 'smgs'
-  | 'rifles'
-  | 'shotguns'
-  | 'support'
-  | 'precision';
+export type WeaponCategory = 'pistols' | 'smgs' | 'rifles' | 'shotguns' | 'support' | 'precision';
 
 export const CATEGORY_LABEL: Record<WeaponCategory, string> = {
   pistols: 'PISTOLS',
@@ -17,15 +11,7 @@ export const CATEGORY_LABEL: Record<WeaponCategory, string> = {
 
 /** Procedural viewmodel archetype — proportions for the range model. */
 export type WeaponArchetype =
-  | 'pistol'
-  | 'revolver'
-  | 'smg'
-  | 'rifle'
-  | 'bullpup'
-  | 'shotgun'
-  | 'double'
-  | 'lmg'
-  | 'sniper';
+  'pistol' | 'revolver' | 'smg' | 'rifle' | 'bullpup' | 'shotgun' | 'double' | 'lmg' | 'sniper';
 
 export interface FireConfig {
   /** Full-auto: hold to fire. Semi: one shot per click. */

@@ -130,7 +130,12 @@ function prepareWorld(maxAnisotropy: number): WorldParts | null {
       return;
     }
     if (m.name === 'LampRed' || m.name === 'LampGreen') {
-      m.material = new MeshBasicMaterial({ vertexColors: true, toneMapped: false, fog: false, map: signalSymbol(m.name === 'LampGreen') });
+      m.material = new MeshBasicMaterial({
+        vertexColors: true,
+        toneMapped: false,
+        fog: false,
+        map: signalSymbol(m.name === 'LampGreen'),
+      });
       if (m.name === 'LampRed') lampRed = m;
       else lampGreen = m;
       return;
@@ -151,7 +156,8 @@ function prepareWorld(maxAnisotropy: number): WorldParts | null {
       flat.alphaTest = 0.5;
       flat.side = DoubleSide;
     }
-    if (m.name === 'Water' || m.name === 'Pool' || m.name === 'Flat' || m.name === 'Bark') flat.side = DoubleSide;
+    if (m.name === 'Water' || m.name === 'Pool' || m.name === 'Flat' || m.name === 'Bark')
+      flat.side = DoubleSide;
     m.material = flat;
     m.frustumCulled = false;
   });
@@ -221,7 +227,8 @@ export function StreetWorld({ walk, frozen }: { walk: boolean; frozen: boolean }
     if (world.lampRed) world.lampRed.visible = !walk;
     if (world.lampGreen) world.lampGreen.visible = walk;
     if (frozen) return;
-    for (const f of world.flowing) f.map.offset.y = (f.map.offset.y + (Math.min(dt, 0.05) * f.speed) / 2.6) % 1;
+    for (const f of world.flowing)
+      f.map.offset.y = (f.map.offset.y + (Math.min(dt, 0.05) * f.speed) / 2.6) % 1;
   });
   return (
     <>

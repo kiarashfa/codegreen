@@ -82,7 +82,9 @@ function ImpactRig({ dent, startedAt }: { dent: DentCtl; startedAt: { current: n
     } else if (t < 1.05) {
       const k = (t - 0.42) / 0.63;
       store.eyeDrop = 1.9 - 3.3 * Math.sin(k * Math.PI * 0.5);
-      dent.depth = 2.7 * Math.cos(Math.min(1, k * 1.6) * Math.PI * 0.5) - 0.3 * Math.sin(Math.min(1, k * 1.6) * Math.PI);
+      dent.depth =
+        2.7 * Math.cos(Math.min(1, k * 1.6) * Math.PI * 0.5) -
+        0.3 * Math.sin(Math.min(1, k * 1.6) * Math.PI);
     } else {
       const k = Math.min(1, (t - 1.05) / 0.55);
       store.eyeDrop = -1.4 + 2.45 * k * k;

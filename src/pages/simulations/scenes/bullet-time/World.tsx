@@ -99,7 +99,12 @@ function prepareWorld(maxAnisotropy: number): WorldParts | null {
     if (!m.isMesh || LIGHTMAPPED.includes(m.name) || LIT_ATLAS.includes(m.name)) return;
     const baked = m.material as MeshStandardMaterial;
     if (baked.map) baked.map.anisotropy = m.name === 'Ground' ? 1 : maxAnisotropy;
-    const flat = new MeshBasicMaterial({ map: baked.map, color: GRADE, vertexColors: true, toneMapped: false });
+    const flat = new MeshBasicMaterial({
+      map: baked.map,
+      color: GRADE,
+      vertexColors: true,
+      toneMapped: false,
+    });
     flat.onBeforeCompile = (shader) => {
       shader.fragmentShader = shader.fragmentShader.replace('#include <fog_fragment>', HAZE_CHUNK);
     };

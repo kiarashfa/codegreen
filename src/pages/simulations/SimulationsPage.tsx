@@ -7,8 +7,8 @@ export function SimulationsPage() {
   return (
     <>
       <PageHeader code="03" title="SIMULATIONS">
-        Simulation decks pulled from the Construct. Each one loads a place that never
-        existed. Walk it anyway. Jacking in takes over your screen; ESC hands it back.
+        Simulation decks pulled from the Construct. Each one loads a place that never existed. Walk
+        it anyway. Jacking in takes over your screen; ESC hands it back.
       </PageHeader>
 
       <div className="grid gap-4 sm:grid-cols-2">

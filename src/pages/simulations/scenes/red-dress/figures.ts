@@ -63,23 +63,84 @@ interface Style {
   gun?: boolean;
 }
 
-const NORMAL: Style = { leg: 0.42, arm: 0.34, sway: 0.012, roll: 0.03, twist: 0.08, lean: 0.045, narrow: 0, arms: 'swing' };
+const NORMAL: Style = {
+  leg: 0.42,
+  arm: 0.34,
+  sway: 0.012,
+  roll: 0.03,
+  twist: 0.08,
+  lean: 0.045,
+  narrow: 0,
+  arms: 'swing',
+};
 /** The tell: no sway, no twist, arms that barely move. */
-const STIFF: Style = { leg: 0.38, arm: 0.06, sway: 0, roll: 0, twist: 0, lean: 0, narrow: 0, arms: 'swing' };
+const STIFF: Style = {
+  leg: 0.38,
+  arm: 0.06,
+  sway: 0,
+  roll: 0,
+  twist: 0,
+  lean: 0,
+  narrow: 0,
+  arms: 'swing',
+};
 const AIM: Style = { ...STIFF, leg: 0, arms: 'aim', gun: true };
-const MODEL: Style = { leg: 0.37, arm: 0.2, sway: 0.03, roll: 0.075, twist: 0.12, lean: 0.0, narrow: 0.06, arms: 'model' };
-const LEADER: Style = { leg: 0.4, arm: 0, sway: 0.008, roll: 0.02, twist: 0.03, lean: 0.02, narrow: 0, arms: 'behind' };
+const MODEL: Style = {
+  leg: 0.37,
+  arm: 0.2,
+  sway: 0.03,
+  roll: 0.075,
+  twist: 0.12,
+  lean: 0.0,
+  narrow: 0.06,
+  arms: 'model',
+};
+const LEADER: Style = {
+  leg: 0.4,
+  arm: 0,
+  sway: 0.008,
+  roll: 0.02,
+  twist: 0.03,
+  lean: 0.02,
+  narrow: 0,
+  arms: 'behind',
+};
 
 const FRAMES = 24;
 /** Clips per figure: [name, style, frames]. A one-frame clip is a held pose. */
 const CLIPS: Record<FigName, [string, Style, number][]> = {
-  man: [['walk', NORMAL, FRAMES], ['stiff', STIFF, FRAMES], ['aim', AIM, 1], ['stand', { ...NORMAL, leg: 0 }, 1]],
-  kit: [['walk', NORMAL, FRAMES], ['stiff', STIFF, FRAMES], ['aim', AIM, 1], ['stand', { ...NORMAL, leg: 0 }, 1]],
-  man2: [['walk', { ...NORMAL, leg: 0.38, arm: 0.28, lean: 0.07 }, FRAMES], ['stand', { ...NORMAL, leg: 0 }, 1]],
-  woman: [['walk', { ...NORMAL, leg: 0.4, arm: 0.3, roll: 0.05, narrow: 0.03 }, FRAMES], ['stand', { ...NORMAL, leg: 0 }, 1]],
-  woman2: [['walk', { ...NORMAL, leg: 0.41, arm: 0.36, roll: 0.045, narrow: 0.02 }, FRAMES], ['stand', { ...NORMAL, leg: 0 }, 1]],
-  red: [['walk', MODEL, FRAMES], ['stand', { ...MODEL, leg: 0 }, 1]],
-  guide: [['walk', LEADER, FRAMES], ['stand', { ...LEADER, leg: 0 }, 1]],
+  man: [
+    ['walk', NORMAL, FRAMES],
+    ['stiff', STIFF, FRAMES],
+    ['aim', AIM, 1],
+    ['stand', { ...NORMAL, leg: 0 }, 1],
+  ],
+  kit: [
+    ['walk', NORMAL, FRAMES],
+    ['stiff', STIFF, FRAMES],
+    ['aim', AIM, 1],
+    ['stand', { ...NORMAL, leg: 0 }, 1],
+  ],
+  man2: [
+    ['walk', { ...NORMAL, leg: 0.38, arm: 0.28, lean: 0.07 }, FRAMES],
+    ['stand', { ...NORMAL, leg: 0 }, 1],
+  ],
+  woman: [
+    ['walk', { ...NORMAL, leg: 0.4, arm: 0.3, roll: 0.05, narrow: 0.03 }, FRAMES],
+    ['stand', { ...NORMAL, leg: 0 }, 1],
+  ],
+  woman2: [
+    ['walk', { ...NORMAL, leg: 0.41, arm: 0.36, roll: 0.045, narrow: 0.02 }, FRAMES],
+    ['stand', { ...NORMAL, leg: 0 }, 1],
+  ],
+  red: [
+    ['walk', MODEL, FRAMES],
+    ['stand', { ...MODEL, leg: 0 }, 1],
+  ],
+  guide: [
+    ['walk', LEADER, FRAMES],
+    ['stand', { ...LEADER, leg: 0 }, 1],
+  ],
 };
 
 const X = new Vector3(1, 0, 0);
@@ -100,9 +161,13 @@ function readRest(mesh: SkinnedMesh): Rest {
   const { bones, boneInverses } = mesh.skeleton;
   // the loader strips dots and numbers repeated names (HandL_3): back to the plain bone name
   const names = bones.map((b) => b.name.replace(/_\d+$/, ''));
-  const parent = bones.map((b) => (b.parent ? bones.indexOf(b.parent as (typeof bones)[number]) : -1));
+  const parent = bones.map((b) =>
+    b.parent ? bones.indexOf(b.parent as (typeof bones)[number]) : -1,
+  );
   const head = bones.map((b) => new Vector3().setFromMatrixPosition(b.matrixWorld));
-  const fix = bones.map((b, i) => new Matrix4().multiplyMatrices(b.matrixWorld, boneInverses[i]).multiply(mesh.bindMatrix));
+  const fix = bones.map((b, i) =>
+    new Matrix4().multiplyMatrices(b.matrixWorld, boneInverses[i]).multiply(mesh.bindMatrix),
+  );
   const depth = (i: number): number => (parent[i] < 0 ? 0 : 1 + depth(parent[i]));
   const order = bones.map((_, i) => i).sort((a, b) => depth(a) - depth(b));
   const index: Record<string, number> = {};
@@ -119,14 +184,16 @@ function poseRotations(theta: number, st: Style, rest: Rest): Record<string, Qua
   out.Chest = rot(Y, st.twist * 1.3 * s).multiply(rot(X, st.lean));
   out.Neck = new Quaternion();
   out.Head = new Quaternion();
-  const dirOf = (a: string, b: string) => rest.head[rest.index[b]].clone().sub(rest.head[rest.index[a]]).normalize();
+  const dirOf = (a: string, b: string) =>
+    rest.head[rest.index[b]].clone().sub(rest.head[rest.index[a]]).normalize();
   for (const [side, sg, th] of [
     ['L', 1, theta],
     ['R', -1, theta + Math.PI],
   ] as const) {
     // legs: swing about the hip, the knee folds as the leg comes through
     const a = st.leg * Math.sin(th);
-    const knee = st.leg > 0 ? 0.1 + 0.95 * Math.max(0, Math.cos(th + 0.5)) ** 2 * (st.leg / 0.42) : 0.04;
+    const knee =
+      st.leg > 0 ? 0.1 + 0.95 * Math.max(0, Math.cos(th + 0.5)) ** 2 * (st.leg / 0.42) : 0.04;
     const shin = a - knee;
     out[`Thigh${side}`] = rot(Z, sg * st.narrow).multiply(rot(X, -a));
     out[`Shin${side}`] = rot(X, -shin);
@@ -157,17 +224,29 @@ function poseRotations(theta: number, st: Style, rest: Rest): Record<string, Qua
   return out;
 }
 
-function writePose(theta: number, st: Style, rest: Rest, data: Float32Array, row: number, nb: number): void {
+function writePose(
+  theta: number,
+  st: Style,
+  rest: Rest,
+  data: Float32Array,
+  row: number,
+  nb: number,
+): void {
   const rots = poseRotations(theta, st, rest);
   const D: Quaternion[] = [];
   const P: Vector3[] = [];
   for (const i of rest.order) {
     const p = rest.parent[i];
     D[i] = rots[rest.names[i]] ?? (p >= 0 ? D[p] : new Quaternion());
-    P[i] = p < 0 ? rest.head[i].clone() : rest.head[i].clone().sub(rest.head[p]).applyQuaternion(D[p]).add(P[p]);
+    P[i] =
+      p < 0
+        ? rest.head[i].clone()
+        : rest.head[i].clone().sub(rest.head[p]).applyQuaternion(D[p]).add(P[p]);
   }
   // put the lower foot back on the ground, and lean into the standing leg
-  const lift = Math.min(...(['FootL', 'FootR'] as const).map((n) => P[rest.index[n]].y - rest.head[rest.index[n]].y));
+  const lift = Math.min(
+    ...(['FootL', 'FootR'] as const).map((n) => P[rest.index[n]].y - rest.head[rest.index[n]].y),
+  );
   const shift = new Vector3(st.sway * Math.sin(theta), -lift, 0);
   const m = new Matrix4();
   const t = new Matrix4();
@@ -179,7 +258,9 @@ function writePose(theta: number, st: Style, rest: Rest, data: Float32Array, row
     }
     m.makeRotationFromQuaternion(D[i]);
     m.setPosition(P[i].clone().add(shift));
-    m.multiply(t.makeTranslation(-rest.head[i].x, -rest.head[i].y, -rest.head[i].z)).multiply(rest.fix[i]);
+    m.multiply(t.makeTranslation(-rest.head[i].x, -rest.head[i].y, -rest.head[i].z)).multiply(
+      rest.fix[i],
+    );
     data.set(m.elements, o);
   }
 }

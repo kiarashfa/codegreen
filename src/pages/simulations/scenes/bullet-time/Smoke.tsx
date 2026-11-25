@@ -9,7 +9,7 @@ function makePuffTexture(): CanvasTexture {
   canvas.width = canvas.height = size;
   const ctx = canvas.getContext('2d')!;
   let seed = 7;
-  const rand = () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
+  const rand = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
   for (let k = 0; k < 9; k++) {
     const x = size * (0.3 + 0.4 * rand());
     const y = size * (0.3 + 0.4 * rand());
@@ -41,7 +41,7 @@ export function Smoke() {
   const tex = useMemo(makePuffTexture, []);
   const puffs = useMemo<Puff[]>(() => {
     let seed = 99;
-    const rand = () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
+    const rand = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
     const out: Puff[] = [];
     // banks: around the plant room behind the player, along the left, a thin veil behind the agent
     const banks: [number, number, number, number, number][] = [
@@ -88,7 +88,13 @@ export function Smoke() {
       {puffs.map((_, i) => (
         <mesh key={i} ref={(m) => void (refs.current[i] = m)} renderOrder={4}>
           <planeGeometry args={[1, 1]} />
-          <meshBasicMaterial map={tex} color="#dfe8e0" transparent depthWrite={false} opacity={0.3} />
+          <meshBasicMaterial
+            map={tex}
+            color="#dfe8e0"
+            transparent
+            depthWrite={false}
+            opacity={0.3}
+          />
         </mesh>
       ))}
     </>

@@ -6,7 +6,11 @@ import { SECTIONS } from '../../site/routes';
 import { CoffeeMark, PayPalMark } from './marks';
 
 const CONTACT = [
-  { label: 'Personal site', href: 'https://kiarashfa.github.io/website/', note: 'kiarashfa.github.io' },
+  {
+    label: 'Personal site',
+    href: 'https://kiarashfa.github.io/website/',
+    note: 'kiarashfa.github.io',
+  },
   { label: 'Email', href: 'mailto:kiarashfa@gmail.com', note: 'kiarashfa@gmail.com' },
   { label: 'GitHub', href: 'https://github.com/kiarashfa', note: 'github.com/kiarashfa' },
 ];
@@ -21,7 +25,8 @@ const SUPPORT = [
 ];
 
 const prose = 'space-y-3 text-sm leading-relaxed text-phosphor/75';
-const inlineLink = 'text-phosphor underline decoration-phosphor/40 underline-offset-2 hover:text-phosphor-bright';
+const inlineLink =
+  'text-phosphor underline decoration-phosphor/40 underline-offset-2 hover:text-phosphor-bright';
 
 function External({ href, children }: { href: string; children: ReactNode }) {
   return (
@@ -39,9 +44,9 @@ export function AboutPage() {
         <p className="text-xs tracking-widest text-phosphor-dim">/// SYSTEM :: WHOAMI</p>
         <h1 className="glow mt-1 text-2xl tracking-[0.35em] sm:text-3xl">ABOUT</h1>
         <p className="mt-2 max-w-2xl text-sm leading-relaxed text-phosphor/70">
-          {SITE.name} (Construct + Styx) is named for the river that marks the boundary
-          between worlds: the crossing point between reality and the Construct. A focus
-          terminal disguised as a digital rain cascade.
+          {SITE.name} (Construct + Styx) is named for the river that marks the boundary between
+          worlds: the crossing point between reality and the Construct. A focus terminal disguised
+          as a digital rain cascade.
         </p>
       </header>
 
@@ -63,13 +68,13 @@ export function AboutPage() {
                 ))}
               </p>
               <p>
-                The places are recreated from the films as faithfully as practical (staging,
-                light, sound, and the late-90s analog look) rather than reinvented. New
-                programs and scene refinements land over time.
+                The places are recreated from the films as faithfully as practical (staging, light,
+                sound, and the late-90s analog look) rather than reinvented. New programs and scene
+                refinements land over time.
               </p>
               <p>
-                It is free, with no accounts, no memberships, no ads, and nothing to buy. The
-                whole ship runs as static files in your browser.
+                It is free, with no accounts, no memberships, no ads, and nothing to buy. The whole
+                ship runs as static files in your browser.
               </p>
             </div>
           </Panel>
@@ -77,28 +82,27 @@ export function AboutPage() {
           <Panel title="DATA & PRIVACY">
             <div className={prose}>
               <p>
-                <span className="text-phosphor">Your progress stays on this device.</span>{' '}
-                Operator career stats, Construct download records, and whether you have seen
-                the Armory load in are kept in your browser&apos;s localStorage. None of it is
-                sent anywhere; clearing this site&apos;s data wipes it.
+                <span className="text-phosphor">Your progress stays on this device.</span> Operator
+                career stats, Construct download records, and whether you have seen the Armory load
+                in are kept in your browser&apos;s localStorage. None of it is sent anywhere;
+                clearing this site&apos;s data wipes it.
               </p>
               <p>
-                <span className="text-phosphor">Visitor statistics.</span> The site uses
-                Google Analytics to count visits: which pages are opened, roughly from where,
-                and on what kind of device. Google sets its own cookies to do this. It does not
-                receive your scores, your lessons, or anything you type. Blocking it in your
-                browser breaks nothing here.
+                <span className="text-phosphor">Visitor statistics.</span> The site uses Google
+                Analytics to count visits: which pages are opened, roughly from where, and on what
+                kind of device. Google sets its own cookies to do this. It does not receive your
+                scores, your lessons, or anything you type. Blocking it in your browser breaks
+                nothing here.
               </p>
               <p>
-                <span className="text-phosphor">Your camera.</span> Code Vision processes the
-                feed entirely on your device, in the browser&apos;s graphics pipeline. Nothing
-                is uploaded, recorded, or stored, and the camera is released when you close
-                the feed or leave the page.
+                <span className="text-phosphor">Your camera.</span> Code Vision processes the feed
+                entirely on your device, in the browser&apos;s graphics pipeline. Nothing is
+                uploaded, recorded, or stored, and the camera is released when you close the feed or
+                leave the page.
               </p>
               <p>
-                <span className="text-phosphor">Embedded video.</span> The television in the
-                White Room plays a YouTube video (privacy-enhanced mode), only once you switch
-                it on.
+                <span className="text-phosphor">Embedded video.</span> The television in the White
+                Room plays a YouTube video (privacy-enhanced mode), only once you switch it on.
               </p>
             </div>
           </Panel>
@@ -107,21 +111,24 @@ export function AboutPage() {
             <div className={prose}>
               <p>
                 The source code is public on <External href={SITE.repoUrl}>GitHub</External>,
-                published under the KFA Source-Available License 1.0, and you are welcome to
-                read and study how any of it works. See the{' '}
-                <External href={`${SITE.repoUrl}/blob/main/LICENSE`}>license</External> for
-                exactly what it permits.
+                published under the KFA Source-Available License 1.0, and you are welcome to read
+                and study how any of it works. See the{' '}
+                <External href={`${SITE.repoUrl}/blob/main/LICENSE`}>license</External> for exactly
+                what it permits.
               </p>
               <p>
                 Real-world textures come from Poly Haven (CC0). Every third-party asset and
                 technique is credited in{' '}
-                <External href={`${SITE.repoUrl}/blob/main/THIRD_PARTY.md`}>THIRD_PARTY.md</External>.
+                <External href={`${SITE.repoUrl}/blob/main/THIRD_PARTY.md`}>
+                  THIRD_PARTY.md
+                </External>
+                .
               </p>
               <p className="text-phosphor/55">
-                <em>The Matrix</em> and all related characters, names, and imagery are ©
-                Warner Bros. Entertainment Inc.; the films were created by the Wachowskis.
-                {` ${SITE.name}`} is non-commercial and is not affiliated with, sponsored by,
-                or endorsed by Warner Bros.
+                <em>The Matrix</em> and all related characters, names, and imagery are © Warner
+                Bros. Entertainment Inc.; the films were created by the Wachowskis.
+                {` ${SITE.name}`} is non-commercial and is not affiliated with, sponsored by, or
+                endorsed by Warner Bros.
               </p>
             </div>
           </Panel>
@@ -134,9 +141,8 @@ export function AboutPage() {
               SCIENTIST · DEVELOPER · DESIGNER
             </p>
             <p className="mt-3 text-sm leading-relaxed text-phosphor/75">
-              {SITE.name} is built and maintained by one person, in the open. If something
-              here is broken, wrong, or unfaithful to the films, I would genuinely like to
-              hear about it.
+              {SITE.name} is built and maintained by one person, in the open. If something here is
+              broken, wrong, or unfaithful to the films, I would genuinely like to hear about it.
             </p>
           </Panel>
 
@@ -163,8 +169,8 @@ export function AboutPage() {
 
           <Panel title="SUPPORT">
             <p className="text-sm leading-relaxed text-phosphor/75">
-              {SITE.name} is free, ad-free, and login-free, and stays that way. If it earned a
-              place on your screen, you can help keep the ship flying.
+              {SITE.name} is free, ad-free, and login-free, and stays that way. If it earned a place
+              on your screen, you can help keep the ship flying.
             </p>
             <div className="mt-4 space-y-2">
               {SUPPORT.map(({ label, href, Mark }) => (

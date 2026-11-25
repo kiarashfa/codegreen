@@ -74,12 +74,36 @@ function VoidEnvironment() {
       <fog attach="fog" args={[VOID_WHITE, 34, 112]} />
       <Environment resolution={256} frames={1}>
         <color attach="background" args={['#b9beb9']} />
-        <Lightformer form="rect" intensity={2.6} position={[0, 7, 0]} rotation-x={Math.PI / 2} scale={[16, 16, 1]} />
+        <Lightformer
+          form="rect"
+          intensity={2.6}
+          position={[0, 7, 0]}
+          rotation-x={Math.PI / 2}
+          scale={[16, 16, 1]}
+        />
         <Lightformer form="rect" intensity={1.5} position={[0, 3, 9]} scale={[18, 6, 1]} />
         <Lightformer form="rect" intensity={1.1} position={[0, 3, -9]} scale={[18, 6, 1]} />
-        <Lightformer form="rect" intensity={1.1} position={[-9, 3, 0]} rotation-y={Math.PI / 2} scale={[18, 6, 1]} />
-        <Lightformer form="rect" intensity={1.1} position={[9, 3, 0]} rotation-y={Math.PI / 2} scale={[18, 6, 1]} />
-        <Lightformer form="rect" intensity={0.9} position={[0, -4, 0]} rotation-x={Math.PI / 2} scale={[30, 30, 1]} />
+        <Lightformer
+          form="rect"
+          intensity={1.1}
+          position={[-9, 3, 0]}
+          rotation-y={Math.PI / 2}
+          scale={[18, 6, 1]}
+        />
+        <Lightformer
+          form="rect"
+          intensity={1.1}
+          position={[9, 3, 0]}
+          rotation-y={Math.PI / 2}
+          scale={[18, 6, 1]}
+        />
+        <Lightformer
+          form="rect"
+          intensity={0.9}
+          position={[0, -4, 0]}
+          rotation-x={Math.PI / 2}
+          scale={[30, 30, 1]}
+        />
       </Environment>
 
       {/* Floor: pure void colour, unlit, so it meets the background without a seam. */}
@@ -180,7 +204,10 @@ function ViewModel({ weapon, flash }: { weapon: WeaponEntry; flash: MutableRefOb
       .copy(camera.position)
       .addScaledVector(fwd.current, hold[0] - kick * 0.035)
       .addScaledVector(right.current, hold[1])
-      .addScaledVector(up.current, hold[2] + kick * 0.008 + Math.sin(clock.elapsedTime * 1.8) * 0.003);
+      .addScaledVector(
+        up.current,
+        hold[2] + kick * 0.008 + Math.sin(clock.elapsedTime * 1.8) * 0.003,
+      );
     g.quaternion.copy(camera.quaternion);
     if (lightRef.current) lightRef.current.intensity = firing ? 6 : 0;
     if (muzzle.current) {
@@ -196,7 +223,13 @@ function ViewModel({ weapon, flash }: { weapon: WeaponEntry; flash: MutableRefOb
         <octahedronGeometry args={[0.035, 0]} />
         <meshBasicMaterial color="#ffe9a8" toneMapped={false} />
       </mesh>
-      <pointLight ref={lightRef} position={[tip[0], tip[1], tip[2] - 0.08]} color="#ffd873" distance={6} intensity={0} />
+      <pointLight
+        ref={lightRef}
+        position={[tip[0], tip[1], tip[2] - 0.08]}
+        color="#ffd873"
+        distance={6}
+        intensity={0}
+      />
     </group>
   );
 }

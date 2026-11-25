@@ -55,7 +55,10 @@ export function Landing() {
           awaiting operator input <span className="cursor-blink text-phosphor">▮</span>
         </p>
         <p className="mt-2 text-xs">
-          <Link to="/about" className="text-phosphor/60 transition-colors hover:text-phosphor-bright">
+          <Link
+            to="/about"
+            className="text-phosphor/60 transition-colors hover:text-phosphor-bright"
+          >
             &gt; whoami :: about this console
           </Link>
         </p>

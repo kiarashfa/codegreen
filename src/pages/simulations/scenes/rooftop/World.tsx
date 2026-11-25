@@ -203,14 +203,26 @@ export function StreetDent({ ctl, map }: { ctl: DentCtl; map: Texture | null }) 
       const lz = pos.getZ(i);
       const r2 = lx * lx + lz * lz;
       const edge = Math.max(0, 1 - Math.sqrt(r2) / (DENT_SIZE / 2));
-      pos.setY(i, -ctl.depth * Math.exp(-r2 / (2 * DENT_SIGMA * DENT_SIGMA)) * Math.min(1, edge * 4));
+      pos.setY(
+        i,
+        -ctl.depth * Math.exp(-r2 / (2 * DENT_SIGMA * DENT_SIGMA)) * Math.min(1, edge * 4),
+      );
       // Same mapping as the street strip in the scene file: u across the canyon, v along it.
       uv.setXY(i, -(ctl.z + lz) / layout.gap, 1 - (ctl.x + lx) / 16);
     }
     pos.needsUpdate = true;
     uv.needsUpdate = true;
   });
-  return <mesh ref={ref} geometry={geometry} material={material} renderOrder={5} visible={false} frustumCulled={false} />;
+  return (
+    <mesh
+      ref={ref}
+      geometry={geometry}
+      material={material}
+      renderOrder={5}
+      visible={false}
+      frustumCulled={false}
+    />
+  );
 }
 
 /** Both roofs, the canyon and the city to the horizon, under the hazy sky. */

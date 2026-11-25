@@ -25,7 +25,9 @@ export function renderInline(text: string): ReactNode {
 export function LessonBlockView({ block }: { block: LessonBlock }) {
   switch (block.type) {
     case 'paragraph':
-      return <p className="text-[15px] leading-relaxed text-ink-soft">{renderInline(block.text)}</p>;
+      return (
+        <p className="text-[15px] leading-relaxed text-ink-soft">{renderInline(block.text)}</p>
+      );
 
     case 'list': {
       const numbered = block.style === 'numbered';
@@ -46,7 +48,9 @@ export function LessonBlockView({ block }: { block: LessonBlock }) {
         <blockquote className="border-l-2 border-loaded pl-4">
           <p className="text-[15px] italic leading-relaxed text-ink">“{block.text}”</p>
           {block.attribution && (
-            <footer className="mt-2 text-xs tracking-wider text-ink-soft">– {block.attribution}</footer>
+            <footer className="mt-2 text-xs tracking-wider text-ink-soft">
+              – {block.attribution}
+            </footer>
           )}
         </blockquote>
       );
@@ -55,7 +59,10 @@ export function LessonBlockView({ block }: { block: LessonBlock }) {
       return (
         <dl className="divide-y divide-ink/10 border border-ink/25 bg-white/60">
           {block.entries.map(({ term, detail }) => (
-            <div key={term} className="grid gap-1 px-4 py-3 sm:grid-cols-[200px_minmax(0,1fr)] sm:gap-4">
+            <div
+              key={term}
+              className="grid gap-1 px-4 py-3 sm:grid-cols-[200px_minmax(0,1fr)] sm:gap-4"
+            >
               <dt className="text-xs font-bold tracking-[0.15em] text-ink">{term}</dt>
               <dd className="text-sm leading-relaxed text-ink-soft">{renderInline(detail)}</dd>
             </div>

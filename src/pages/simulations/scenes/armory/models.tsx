@@ -171,7 +171,10 @@ export function Terminal({
     const clone = source.clone();
     const screen = clone.getObjectByName('Terminal_Screen') as Mesh | undefined;
     if (screen) {
-      screen.material = new MeshBasicMaterial({ map: screenTexture([top, bottom]), toneMapped: false });
+      screen.material = new MeshBasicMaterial({
+        map: screenTexture([top, bottom]),
+        toneMapped: false,
+      });
     }
     return clone;
   }, [top, bottom]);

@@ -158,7 +158,15 @@ export function sfxWhoosh(graze = false): void {
   if (graze) {
     burst(c, out, { dur: 0.25, vol: 0.3, from: 3200, to: 500, q: 4 });
   } else {
-    burst(c, out, { dur: 0.9, vol: 0.22, type: 'bandpass', from: 240, to: 900, q: 1.2, attack: 0.25 });
+    burst(c, out, {
+      dur: 0.9,
+      vol: 0.22,
+      type: 'bandpass',
+      from: 240,
+      to: 900,
+      q: 1.2,
+      attack: 0.25,
+    });
     thumpTone(c, out, 90, 50, 0.7, 0.12);
   }
 }

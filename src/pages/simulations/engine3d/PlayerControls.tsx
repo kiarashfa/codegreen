@@ -2,12 +2,7 @@ import { useEffect, useMemo, useRef, useState, type ComponentRef } from 'react';
 import { useFrame, useThree } from '@react-three/fiber';
 import { PointerLockControls } from '@react-three/drei';
 import { Vector3 } from 'three';
-import {
-  useSceneStore,
-  type Collider2D,
-  type Platform,
-  type PlayerEvent,
-} from './store';
+import { useSceneStore, type Collider2D, type Platform, type PlayerEvent } from './store';
 
 export interface SprintConfig {
   maxSpeed: number;

@@ -33,11 +33,7 @@ export function SimulationSceneRoute() {
 
   if (!jackDone || !Scene) {
     return (
-      <JackIn
-        title={def.title}
-        waiting={jackDone && !Scene}
-        onComplete={() => setJackDone(true)}
-      />
+      <JackIn title={def.title} waiting={jackDone && !Scene} onComplete={() => setJackDone(true)} />
     );
   }
   return <Scene onExit={() => navigate('/simulations')} />;

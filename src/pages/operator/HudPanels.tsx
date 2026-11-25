@@ -48,10 +48,15 @@ const TRACE_BLOCKS = 20;
 
 export function TracePanel({ trace }: { trace: number }) {
   const filled = Math.round((trace / 100) * TRACE_BLOCKS);
-  const status =
-    trace < 30 ? 'COLD' : trace < 60 ? 'WARM' : trace < 85 ? 'HOT' : 'CRITICAL';
+  const status = trace < 30 ? 'COLD' : trace < 60 ? 'WARM' : trace < 85 ? 'HOT' : 'CRITICAL';
   const color =
-    trace < 30 ? 'text-phosphor' : trace < 60 ? 'text-[#b8e62e]' : trace < 85 ? 'text-[#ffb020]' : 'text-[#ff3344]';
+    trace < 30
+      ? 'text-phosphor'
+      : trace < 60
+        ? 'text-[#b8e62e]'
+        : trace < 85
+          ? 'text-[#ffb020]'
+          : 'text-[#ff3344]';
   return (
     <Panel title="TRACE">
       <p className={`text-sm leading-none ${color}`}>
@@ -72,10 +77,22 @@ export function CallsPanel({ counts }: { counts: ShiftCounts }) {
   return (
     <Panel title="CALLS">
       <ul className="space-y-2 text-xs text-phosphor/70">
-        <li className="flex justify-between"><span>CORRECT</span><span className="text-phosphor">{counts.correct}</span></li>
-        <li className="flex justify-between"><span>WRONG</span><span className={counts.wrong ? 'text-[#ff5f56]' : ''}>{counts.wrong}</span></li>
-        <li className="flex justify-between"><span>MISSED</span><span className={counts.missed ? 'text-[#ff5f56]' : ''}>{counts.missed}</span></li>
-        <li className="flex justify-between"><span>CLEAN PROBES</span><span>{counts.probes}</span></li>
+        <li className="flex justify-between">
+          <span>CORRECT</span>
+          <span className="text-phosphor">{counts.correct}</span>
+        </li>
+        <li className="flex justify-between">
+          <span>WRONG</span>
+          <span className={counts.wrong ? 'text-[#ff5f56]' : ''}>{counts.wrong}</span>
+        </li>
+        <li className="flex justify-between">
+          <span>MISSED</span>
+          <span className={counts.missed ? 'text-[#ff5f56]' : ''}>{counts.missed}</span>
+        </li>
+        <li className="flex justify-between">
+          <span>CLEAN PROBES</span>
+          <span>{counts.probes}</span>
+        </li>
       </ul>
     </Panel>
   );
@@ -110,10 +127,22 @@ export function CareerPanel({ career }: { career: CareerStats }) {
   return (
     <Panel title="OPERATOR RECORD">
       <ul className="space-y-2 text-xs text-phosphor/70">
-        <li className="flex justify-between"><span>SHIFTS</span><span className="text-phosphor">{career.shiftsCompleted}</span></li>
-        <li className="flex justify-between"><span>BEST SHIFT</span><span className="text-phosphor">{career.bestScore}</span></li>
-        <li className="flex justify-between"><span>BEST ACCURACY</span><span>{Math.round(career.bestAccuracy * 100)}%</span></li>
-        <li className="flex justify-between"><span>TIMES TRACED</span><span>{career.shiftsTraced}</span></li>
+        <li className="flex justify-between">
+          <span>SHIFTS</span>
+          <span className="text-phosphor">{career.shiftsCompleted}</span>
+        </li>
+        <li className="flex justify-between">
+          <span>BEST SHIFT</span>
+          <span className="text-phosphor">{career.bestScore}</span>
+        </li>
+        <li className="flex justify-between">
+          <span>BEST ACCURACY</span>
+          <span>{Math.round(career.bestAccuracy * 100)}%</span>
+        </li>
+        <li className="flex justify-between">
+          <span>TIMES TRACED</span>
+          <span>{career.shiftsTraced}</span>
+        </li>
       </ul>
     </Panel>
   );

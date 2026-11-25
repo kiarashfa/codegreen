@@ -25,5 +25,11 @@ export const SITE = {
   /** Terminal black (`--color-terminal`) — browser chrome + manifest. */
   themeColor: '#020604',
   /** Social preview: 1280×640 JPEG under public/. */
-  ogImage: { path: 'og-image.jpg', width: 1280, height: 640, type: 'image/jpeg', alt: 'The ConStyx wordmark over green digital rain' },
+  ogImage: {
+    path: 'og-image.jpg',
+    width: 1280,
+    height: 640,
+    type: 'image/jpeg',
+    alt: 'The ConStyx wordmark over green digital rain',
+  },
 } as const;

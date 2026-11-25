@@ -96,7 +96,8 @@ function CameraRig({
     sweep.current *= Math.exp(-1.1 * dt);
     // DEV: a fixed camera for matched-frame comparisons with the film.
     const hold = import.meta.env.DEV
-      ? ((window as unknown as Record<string, unknown>).__btCam as { pos: number[]; look: number[]; fov?: number } | undefined)
+      ? ((window as unknown as Record<string, unknown>).__btCam as
+          { pos: number[]; look: number[]; fov?: number } | undefined)
       : undefined;
     if (hold) {
       camera.position.set(hold.pos[0], hold.pos[1], hold.pos[2]);
@@ -214,8 +215,7 @@ function WaveSystem({
     if (s.spawned < wave.bullets && now >= s.nextSpawnAt) {
       const slot = slots.current.find((b) => !b.active);
       if (slot) {
-        let dir: DodgeDir =
-          Math.random() < 0.45 ? 'back' : Math.random() < 0.5 ? 'left' : 'right';
+        let dir: DodgeDir = Math.random() < 0.45 ? 'back' : Math.random() < 0.5 ? 'left' : 'right';
         const [a, b] = s.lastDirs;
         if (a && a === b && dir === a) dir = dir === 'back' ? 'left' : 'back';
         s.lastDirs = [dir, a];
@@ -327,7 +327,9 @@ export default function BulletTimeScene({ onExit }: SceneComponentProps) {
   const [phase, setPhase] = useState<BtPhase>('standby');
   const [wave, setWave] = useState(1);
   const [grazes, setGrazes] = useState(0);
-  const [feedback, setFeedback] = useState<{ text: string; tone: 'good' | 'bad' | 'info' } | null>(null);
+  const [feedback, setFeedback] = useState<{ text: string; tone: 'good' | 'bad' | 'info' } | null>(
+    null,
+  );
   const [flash, setFlash] = useState<'none' | 'hit' | 'clean'>('none');
   const [outcome, setOutcome] = useState<AttemptStats | null>(null);
 
@@ -348,13 +350,10 @@ export default function BulletTimeScene({ onExit }: SceneComponentProps) {
     timers.current.push(window.setTimeout(() => setFlash('none'), 420));
   }, []);
 
-  const feedbackFor = useCallback(
-    (text: string, tone: 'good' | 'bad' | 'info', ms = 1400) => {
-      setFeedback({ text, tone });
-      timers.current.push(window.setTimeout(() => setFeedback(null), ms));
-    },
-    [],
-  );
+  const feedbackFor = useCallback((text: string, tone: 'good' | 'bad' | 'info', ms = 1400) => {
+    setFeedback({ text, tone });
+    timers.current.push(window.setTimeout(() => setFeedback(null), ms));
+  }, []);
 
   const resetAttempt = useCallback(() => {
     sim.current = freshSim();
@@ -381,13 +380,11 @@ export default function BulletTimeScene({ onExit }: SceneComponentProps) {
     }
   }, [feedbackFor, flashFor, resetAttempt]);
 
-  const onPhase = useCallback(
-    (p: BtPhase) => {
-      setPhase(p);
-      if (p === 'won') setOutcome({ ...statsRef.current, reactionsMs: [...statsRef.current.reactionsMs] });
-    },
-    [],
-  );
+  const onPhase = useCallback((p: BtPhase) => {
+    setPhase(p);
+    if (p === 'won')
+      setOutcome({ ...statsRef.current, reactionsMs: [...statsRef.current.reactionsMs] });
+  }, []);
 
   // Dodge input: resolves the currently prompted bullet immediately.
   const answer = useCallback(
@@ -399,7 +396,11 @@ export default function BulletTimeScene({ onExit }: SceneComponentProps) {
       for (const slot of slots.current) {
         if (!slot.active || slot.resolved !== 'pending') continue;
         const impactAt = slot.bornAt + slot.flightSec;
-        if (now >= impactAt - (prompt.current.end - prompt.current.start) && now < impactAt && impactAt < impact) {
+        if (
+          now >= impactAt - (prompt.current.end - prompt.current.start) &&
+          now < impactAt &&
+          impactAt < impact
+        ) {
           target = slot;
           impact = impactAt;
         }

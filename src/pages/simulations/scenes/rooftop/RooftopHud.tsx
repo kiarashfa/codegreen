@@ -38,9 +38,7 @@ export function RooftopHud({ phase, fails, maxFails, cleared }: RooftopHudProps)
         momentumText.current.textContent = `${m.speed.toFixed(1)} m/s`;
         const committed = m.sprint01 >= 0.97;
         momentumLabel.current.textContent = committed ? 'VELOCITY COMMITTED' : 'APPROACH VELOCITY';
-        momentumLabel.current.className = committed
-          ? 'glow text-phosphor'
-          : 'text-phosphor/60';
+        momentumLabel.current.className = committed ? 'glow text-phosphor' : 'text-phosphor/60';
         momentumFill.current.className = committed
           ? 'h-full bg-phosphor transition-none'
           : 'h-full bg-phosphor/55 transition-none';
@@ -119,7 +117,10 @@ export function RooftopHud({ phase, fails, maxFails, cleared }: RooftopHudProps)
             {/* Sweet release bracket */}
             <div
               className="absolute bottom-0 top-0 border-x-2 border-phosphor bg-phosphor/20"
-              style={{ left: `${SWEET_START * 100}%`, width: `${(SWEET_END - SWEET_START) * 100}%` }}
+              style={{
+                left: `${SWEET_START * 100}%`,
+                width: `${(SWEET_END - SWEET_START) * 100}%`,
+              }}
             />
           </div>
         </div>
@@ -146,8 +147,8 @@ export function RooftopHud({ phase, fails, maxFails, cleared }: RooftopHudProps)
               THE OPERATOR IS PULLING YOU OUT
             </p>
             <p className="mt-3 text-xs leading-relaxed text-phosphor/60">
-              Ten hard resets in one session strains the residual self-image. Breathe.
-              Jack back in from the hub whenever you're ready. The roof isn't going anywhere.
+              Ten hard resets in one session strains the residual self-image. Breathe. Jack back in
+              from the hub whenever you're ready. The roof isn't going anywhere.
             </p>
           </div>
         </div>
@@ -161,9 +162,19 @@ function GlitchReload() {
   const rainRef = useRef<RainHandle>(null);
   useEffect(() => {
     const flashes = [
-      setTimeout(() => rainRef.current?.dispatch({ type: 'glitch-flash', color: '#ffffff', durationMs: 90 }), 120),
-      setTimeout(() => rainRef.current?.dispatch({ type: 'glitch-flash', color: '#ff3344', durationMs: 130 }), 450),
-      setTimeout(() => rainRef.current?.dispatch({ type: 'glitch-flash', color: '#ffffff', durationMs: 90 }), 850),
+      setTimeout(
+        () => rainRef.current?.dispatch({ type: 'glitch-flash', color: '#ffffff', durationMs: 90 }),
+        120,
+      ),
+      setTimeout(
+        () =>
+          rainRef.current?.dispatch({ type: 'glitch-flash', color: '#ff3344', durationMs: 130 }),
+        450,
+      ),
+      setTimeout(
+        () => rainRef.current?.dispatch({ type: 'glitch-flash', color: '#ffffff', durationMs: 90 }),
+        850,
+      ),
     ];
     return () => flashes.forEach(clearTimeout);
   }, []);

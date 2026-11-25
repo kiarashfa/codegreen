@@ -101,11 +101,13 @@ const sentence = (blurb: string) => blurb.replace(/\s+/g, ' ').trim();
 
 /** Every real page the site serves, in sitemap order. */
 export function allRoutes(): RouteMeta[] {
-  const routes: RouteMeta[] = [
-    { path: '/', title: SITE.title, description: SITE.description },
-  ];
+  const routes: RouteMeta[] = [{ path: '/', title: SITE.title, description: SITE.description }];
   for (const section of SECTIONS) {
-    routes.push({ path: section.path, title: pageTitle(section.title), description: section.description });
+    routes.push({
+      path: section.path,
+      title: pageTitle(section.title),
+      description: section.description,
+    });
     if (section.path === '/construct') {
       for (const lesson of LESSONS) {
         routes.push({
@@ -149,7 +151,9 @@ let byPath: Map<string, RouteMeta> | undefined;
 export function getRouteMeta(pathname: string): RouteMeta {
   byPath ??= new Map(allRoutes().map((route) => [route.path, route]));
   const key = pathname.length > 1 ? pathname.replace(/\/+$/, '') : pathname;
-  return byPath.get(key) ?? { path: key, title: pageTitle('Not Found'), description: SITE.description };
+  return (
+    byPath.get(key) ?? { path: key, title: pageTitle('Not Found'), description: SITE.description }
+  );
 }
 
 /** Registry titles are all caps: `MOBIL AVE` → `Mobil Ave`. */

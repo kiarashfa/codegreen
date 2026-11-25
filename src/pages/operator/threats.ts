@@ -161,7 +161,7 @@ export function maxActive(t: number): number {
 /** Threat mix drifts toward ambiguity: echoes get common late. */
 export function rollKind(t: number): ThreatKind {
   const weights: [ThreatKind, number][] = [
-    ['agent', 0.30 + 0.05 * t],
+    ['agent', 0.3 + 0.05 * t],
     ['redpill', 0.32 - 0.06 * t],
     ['glitch', 0.22 + 0.04 * t],
     ['echo', 0.16 + 0.24 * t],
@@ -193,13 +193,25 @@ export function rateShift(score: number, accuracy: number, traced: boolean): Ran
     return { id: 'traced', label: 'TRACED', blurb: 'They found the line. Move the ship.' };
   }
   if (score >= 900 && accuracy >= 0.85) {
-    return { id: 'elite', label: 'ZION ELITE', blurb: 'You read the code like the Oracle reads people.' };
+    return {
+      id: 'elite',
+      label: 'ZION ELITE',
+      blurb: 'You read the code like the Oracle reads people.',
+    };
   }
   if (score >= 550 && accuracy >= 0.7) {
-    return { id: 'senior', label: 'SENIOR OPERATOR', blurb: 'Clean board. Morpheus would nod, once.' };
+    return {
+      id: 'senior',
+      label: 'SENIOR OPERATOR',
+      blurb: 'Clean board. Morpheus would nod, once.',
+    };
   }
   if (score >= 250) {
-    return { id: 'operator', label: 'OPERATOR', blurb: 'Solid shift. The code is starting to talk to you.' };
+    return {
+      id: 'operator',
+      label: 'OPERATOR',
+      blurb: 'Solid shift. The code is starting to talk to you.',
+    };
   }
   return { id: 'potential', label: 'POTENTIAL', blurb: 'Everybody falls the first time.' };
 }

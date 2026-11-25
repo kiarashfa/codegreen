@@ -108,11 +108,39 @@ const NODES: V3[] = [
 ];
 const STAIR_NODES = new Set([6, 7, 8, 9]);
 const EDGES: [number, number][] = [
-  [0, 3], [0, 4], [1, 3], [1, 4], [1, 5], [2, 4], [2, 5], [3, 4], [4, 5],
-  [3, 6], [5, 8], [6, 7], [8, 9], [7, 10], [9, 11], [10, 11],
-  [12, 2], [12, 4], [12, 14], [12, 5], [13, 0], [13, 4], [13, 15], [13, 3], [14, 5], [14, 4], [15, 3], [15, 4], [14, 15],
+  [0, 3],
+  [0, 4],
+  [1, 3],
+  [1, 4],
+  [1, 5],
+  [2, 4],
+  [2, 5],
+  [3, 4],
+  [4, 5],
+  [3, 6],
+  [5, 8],
+  [6, 7],
+  [8, 9],
+  [7, 10],
+  [9, 11],
+  [10, 11],
+  [12, 2],
+  [12, 4],
+  [12, 14],
+  [12, 5],
+  [13, 0],
+  [13, 4],
+  [13, 15],
+  [13, 3],
+  [14, 5],
+  [14, 4],
+  [15, 3],
+  [15, 4],
+  [14, 15],
 ];
-const NEIGHBOURS: number[][] = NODES.map((_, i) => EDGES.filter((e) => e.includes(i)).map((e) => (e[0] === i ? e[1] : e[0])));
+const NEIGHBOURS: number[][] = NODES.map((_, i) =>
+  EDGES.filter((e) => e.includes(i)).map((e) => (e[0] === i ? e[1] : e[0])),
+);
 
 /** Her walk: round the plaza, along the pool kerb past the cascade. */
 const HER_LOOP: V3[] = [
@@ -141,21 +169,69 @@ function seeded(seed: number): () => number {
 
 // Tints multiply the neutral colours baked into the atlas.
 const HAIR: V3[] = [
-  [0.07, 0.065, 0.06], [0.07, 0.065, 0.06], [0.16, 0.11, 0.07], [0.28, 0.19, 0.11], [0.95, 0.80, 0.50],
-  [1.25, 1.08, 0.70], [0.55, 0.54, 0.52], [0.42, 0.20, 0.11],
+  [0.07, 0.065, 0.06],
+  [0.07, 0.065, 0.06],
+  [0.16, 0.11, 0.07],
+  [0.28, 0.19, 0.11],
+  [0.95, 0.8, 0.5],
+  [1.25, 1.08, 0.7],
+  [0.55, 0.54, 0.52],
+  [0.42, 0.2, 0.11],
 ];
 const SKIN: V3[] = [
-  [1.0, 0.97, 0.94], [1.0, 0.97, 0.94], [0.96, 0.9, 0.85], [0.84, 0.74, 0.66], [0.62, 0.48, 0.4], [0.42, 0.31, 0.27],
+  [1.0, 0.97, 0.94],
+  [1.0, 0.97, 0.94],
+  [0.96, 0.9, 0.85],
+  [0.84, 0.74, 0.66],
+  [0.62, 0.48, 0.4],
+  [0.42, 0.31, 0.27],
 ];
 const BLACK: V3 = [0.055, 0.058, 0.06];
-const CLOTH: V3[] = [BLACK, BLACK, BLACK, BLACK, BLACK, BLACK, BLACK, [0.10, 0.105, 0.11], [0.085, 0.09, 0.10], [0.06, 0.075, 0.12]];
+const CLOTH: V3[] = [
+  BLACK,
+  BLACK,
+  BLACK,
+  BLACK,
+  BLACK,
+  BLACK,
+  BLACK,
+  [0.1, 0.105, 0.11],
+  [0.085, 0.09, 0.1],
+  [0.06, 0.075, 0.12],
+];
 const WHITES: V3 = [1.55, 1.62, 1.55]; // the sailors
 
 function blank(kind: WalkerKind, fig: FigName): Walker {
   return {
-    kind, fig, x: 0, y: 0, z: 0, hx: 0, hz: 1, speed: 1.3, phase: 0, scale: 1,
-    hair: HAIR[0], skin: SKIN[0], cloth: BLACK, clip: 'walk', pose: 'stand', blend: 0, fade: 1, active: true,
-    route: 'line', dir: 1, node: 0, prev: 0, ox: 0, oz: 0, tx: 0, ty: 0, tz: 0, a: 0, b: 0,
+    kind,
+    fig,
+    x: 0,
+    y: 0,
+    z: 0,
+    hx: 0,
+    hz: 1,
+    speed: 1.3,
+    phase: 0,
+    scale: 1,
+    hair: HAIR[0],
+    skin: SKIN[0],
+    cloth: BLACK,
+    clip: 'walk',
+    pose: 'stand',
+    blend: 0,
+    fade: 1,
+    active: true,
+    route: 'line',
+    dir: 1,
+    node: 0,
+    prev: 0,
+    ox: 0,
+    oz: 0,
+    tx: 0,
+    ty: 0,
+    tz: 0,
+    a: 0,
+    b: 0,
   };
 }
 
@@ -165,7 +241,8 @@ function dress(w: Walker, rand: () => number): void {
   w.hair = HAIR[Math.floor(rand() * HAIR.length)];
   w.skin = SKIN[Math.floor(rand() * SKIN.length)];
   w.cloth = rand() < 0.035 && w.fig === 'man' ? WHITES : CLOTH[Math.floor(rand() * CLOTH.length)];
-  if (w.fig === 'man2' && rand() < 0.5) w.hair = rand() < 0.5 ? w.skin.map((c, i) => c * [1.2, 1.0, 0.92][i]) as V3 : HAIR[6];
+  if (w.fig === 'man2' && rand() < 0.5)
+    w.hair = rand() < 0.5 ? (w.skin.map((c, i) => c * [1.2, 1.0, 0.92][i]) as V3) : HAIR[6];
   w.scale = (w.fig.startsWith('woman') ? 1.02 : 0.98) + rand() * 0.07;
   w.speed = 1.15 + rand() * 0.4;
   w.phase = rand();
@@ -218,7 +295,8 @@ export function makeCrowd(seed: number): CrowdCtl {
     const from = NODES[w.prev];
     const t = rand();
     const sx = from[0] + (STAIR_NODES.has(w.prev) ? 0 : w.ox);
-    const sz = from[2] + (STAIR_NODES.has(w.prev) ? Math.sign(w.oz || 1) * (0.7 + Math.abs(w.oz)) : w.oz);
+    const sz =
+      from[2] + (STAIR_NODES.has(w.prev) ? Math.sign(w.oz || 1) * (0.7 + Math.abs(w.oz)) : w.oz);
     w.x = sx + (w.tx - sx) * t;
     w.y = from[1] + (w.ty - from[1]) * t;
     w.z = sz + (w.tz - sz) * t;
@@ -276,7 +354,8 @@ const SPAWN_Z = 54;
 
 function leadLength(): number[] {
   const acc = [0];
-  for (let i = 1; i < LEAD.length; i++) acc.push(acc[i - 1] + Math.hypot(LEAD[i][0] - LEAD[i - 1][0], LEAD[i][1] - LEAD[i - 1][1]));
+  for (let i = 1; i < LEAD.length; i++)
+    acc.push(acc[i - 1] + Math.hypot(LEAD[i][0] - LEAD[i - 1][0], LEAD[i][1] - LEAD[i - 1][1]));
   return acc;
 }
 const LEAD_ACC = leadLength();
@@ -312,8 +391,8 @@ function leadProgress(px: number, pz: number): number {
 function turnToward(w: Walker, dx: number, dz: number, rate: number): void {
   const len = Math.hypot(dx, dz);
   if (len < 1e-4) return;
-  const hx = w.hx + ((dx / len) - w.hx) * rate;
-  const hz = w.hz + ((dz / len) - w.hz) * rate;
+  const hx = w.hx + (dx / len - w.hx) * rate;
+  const hz = w.hz + (dz / len - w.hz) * rate;
   const n = Math.hypot(hx, hz) || 1;
   w.hx = hx / n;
   w.hz = hz / n;
@@ -347,7 +426,7 @@ function step(w: Walker, dt: number, px: number, pz: number, ctl: CrowdCtl, stri
       turnToward(w, dx, dz, 1 - Math.exp(-6 * dt));
       w.x += w.hx * moved;
       w.z += w.hz * moved;
-      w.y += ((w.ty - w.y) * Math.min(1, moved / dist));
+      w.y += (w.ty - w.y) * Math.min(1, moved / dist);
     }
   } else if (w.route === 'patrol') {
     if (ctl.aiming) {
@@ -374,7 +453,8 @@ function step(w: Walker, dt: number, px: number, pz: number, ctl: CrowdCtl, stri
     w.y = z > CROSS_Z0 && z < CROSS_Z1 ? ROAD_Y : 0;
     const waiting = v < 0.25;
     w.blend += ((waiting ? 1 : 0) - w.blend) * (1 - Math.exp(-5 * dt));
-    if (waiting && w.a > LEAD_ACC[LEAD_ACC.length - 1] - 0.5) turnToward(w, px - x, pz - z, 1 - Math.exp(-3 * dt));
+    if (waiting && w.a > LEAD_ACC[LEAD_ACC.length - 1] - 0.5)
+      turnToward(w, px - x, pz - z, 1 - Math.exp(-3 * dt));
     else turnToward(w, hx, hz, 1 - Math.exp(-6 * dt));
   }
   w.phase = (w.phase + moved / (stride * w.scale)) % 1;
@@ -475,7 +555,12 @@ interface Batch {
   count: number;
 }
 
-function makeBatch(kit: FigureKit, source: BufferGeometry, capacity: number, assets: PeopleAssets): Batch {
+function makeBatch(
+  kit: FigureKit,
+  source: BufferGeometry,
+  capacity: number,
+  assets: PeopleAssets,
+): Batch {
   const geometry = source.clone();
   const attr = (name: string, size: number) => {
     const a = new InstancedBufferAttribute(new Float32Array(capacity * size), size);
@@ -513,10 +598,22 @@ function put(b: Batch, w: Walker, clip: Clip, pose: Clip): void {
   const m = b.matrix.array as Float32Array;
   const s = w.scale;
   const o = i * 16;
-  m[o] = s * w.hz; m[o + 1] = 0; m[o + 2] = -s * w.hx; m[o + 3] = 0;
-  m[o + 4] = 0; m[o + 5] = s; m[o + 6] = 0; m[o + 7] = 0;
-  m[o + 8] = s * w.hx; m[o + 9] = 0; m[o + 10] = s * w.hz; m[o + 11] = 0;
-  m[o + 12] = w.x; m[o + 13] = w.y; m[o + 14] = w.z; m[o + 15] = 1;
+  m[o] = s * w.hz;
+  m[o + 1] = 0;
+  m[o + 2] = -s * w.hx;
+  m[o + 3] = 0;
+  m[o + 4] = 0;
+  m[o + 5] = s;
+  m[o + 6] = 0;
+  m[o + 7] = 0;
+  m[o + 8] = s * w.hx;
+  m[o + 9] = 0;
+  m[o + 10] = s * w.hz;
+  m[o + 11] = 0;
+  m[o + 12] = w.x;
+  m[o + 13] = w.y;
+  m[o + 14] = w.z;
+  m[o + 15] = 1;
   const a = b.anim.array as Float32Array;
   a[i * 4] = w.phase * clip.len;
   a[i * 4 + 1] = clip.start;
@@ -567,7 +664,12 @@ export function Crowd({ ctl }: { ctl: MutableRefObject<CrowdCtl> }) {
     plane.rotateX(-Math.PI / 2);
     const shadows = new InstancedMesh(
       plane,
-      new MeshBasicMaterial({ map: shadowTexture(), transparent: true, depthWrite: false, toneMapped: false }),
+      new MeshBasicMaterial({
+        map: shadowTexture(),
+        transparent: true,
+        depthWrite: false,
+        toneMapped: false,
+      }),
       400,
     );
     shadows.frustumCulled = false;
@@ -628,7 +730,7 @@ export function Crowd({ ctl }: { ctl: MutableRefObject<CrowdCtl> }) {
       const close = d2 < NEAR_DISTANCE * NEAR_DISTANCE || (hero && d2 < 40 * 40);
       const useNear = close && (hero || nearUsed < NEAR_MAX);
       if (useNear && !hero) nearUsed++;
-      const batch = useNear ? rig.near[w.fig] : rig.far[w.fig] ?? rig.near[w.fig];
+      const batch = useNear ? rig.near[w.fig] : (rig.far[w.fig] ?? rig.near[w.fig]);
       if (batch.count >= batch.mesh.instanceMatrix.count) continue;
       const pose = kit.clips[w.pose] ?? kit.clips.stand;
       put(batch, w, clip, pose);
@@ -640,8 +742,13 @@ export function Crowd({ ctl }: { ctl: MutableRefObject<CrowdCtl> }) {
         const o = shadows++ * 16;
         const s = 0.95 * w.scale * w.fade;
         sm.fill(0, o, o + 16);
-        sm[o] = s; sm[o + 5] = 1; sm[o + 10] = s; sm[o + 15] = 1;
-        sm[o + 12] = w.x; sm[o + 13] = w.y + 0.015; sm[o + 14] = w.z;
+        sm[o] = s;
+        sm[o + 5] = 1;
+        sm[o + 10] = s;
+        sm[o + 15] = 1;
+        sm[o + 12] = w.x;
+        sm[o + 13] = w.y + 0.015;
+        sm[o + 14] = w.z;
       }
     }
     for (const name of FIG_NAMES) {
@@ -686,7 +793,17 @@ export function Crowd({ ctl }: { ctl: MutableRefObject<CrowdCtl> }) {
 }
 
 /** One figure standing still (the hidden program). Faces +z. */
-export function StandingFigure({ fig, position, hair, skin }: { fig: FigName; position: V3; hair: V3; skin: V3 }) {
+export function StandingFigure({
+  fig,
+  position,
+  hair,
+  skin,
+}: {
+  fig: FigName;
+  position: V3;
+  hair: V3;
+  skin: V3;
+}) {
   const assets = useMemo(() => getPeople(), []);
   const batch = useMemo(() => {
     if (!assets) return null;

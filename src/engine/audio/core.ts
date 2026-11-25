@@ -136,7 +136,12 @@ export function osc(c: AudioContext, type: OscillatorType, freq: number): Oscill
 }
 
 /** LFO driving an AudioParam: param += osc(freq) * depth. */
-export function lfo(c: AudioContext, freq: number, depth: number, param: AudioParam): OscillatorNode {
+export function lfo(
+  c: AudioContext,
+  freq: number,
+  depth: number,
+  param: AudioParam,
+): OscillatorNode {
   const o = osc(c, 'sine', freq);
   const g = gain(c, depth);
   o.connect(g);

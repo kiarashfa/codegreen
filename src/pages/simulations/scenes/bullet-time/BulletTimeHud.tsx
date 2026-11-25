@@ -89,13 +89,19 @@ export function BulletTimeHud({
       {flash === 'hit' && (
         <div
           className="pointer-events-none absolute inset-0"
-          style={{ background: 'radial-gradient(ellipse at center, transparent 38%, rgba(160,20,20,0.5) 92%)' }}
+          style={{
+            background:
+              'radial-gradient(ellipse at center, transparent 38%, rgba(160,20,20,0.5) 92%)',
+          }}
         />
       )}
       {flash === 'clean' && (
         <div
           className="pointer-events-none absolute inset-0"
-          style={{ background: 'radial-gradient(ellipse at center, transparent 55%, rgba(0,255,65,0.12) 96%)' }}
+          style={{
+            background:
+              'radial-gradient(ellipse at center, transparent 55%, rgba(0,255,65,0.12) 96%)',
+          }}
         />
       )}
 
@@ -107,7 +113,9 @@ export function BulletTimeHud({
           </p>
         )}
         {phase === 'break' && <p className="text-phosphor/60">reload… breathe…</p>}
-        {phase === 'intro' && <p className="text-phosphor/60">he's drawing: watch the air, answer the arrow</p>}
+        {phase === 'intro' && (
+          <p className="text-phosphor/60">he's drawing: watch the air, answer the arrow</p>
+        )}
         {phase === 'standby' && <p className="text-phosphor/50">take control to begin</p>}
       </div>
 
@@ -191,8 +199,8 @@ export function OutcomeOverlay({
           YOU MOVED LIKE THEY DO
         </h2>
         <p className="mt-3 text-xs leading-relaxed text-phosphor/60">
-          Nobody dodges a full magazine on instinct. You didn't need to; you only had to
-          not be where the bullet was going. The air remembers the shape you left in it.
+          Nobody dodges a full magazine on instinct. You didn't need to; you only had to not be
+          where the bullet was going. The air remembers the shape you left in it.
         </p>
         <dl className="mt-4 space-y-1 border-t border-phosphor/20 pt-3 text-xs text-phosphor/70">
           {rows.map(([k, v]) => (

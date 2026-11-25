@@ -79,19 +79,20 @@ export function ScreensaverPage() {
   return (
     <>
       <PageHeader code="05" title="SCREENSAVER">
-        Tune your own rain (glyphs, palette, speed, density) and watch it change live.
-        When it looks right, take it with you: export a single standalone HTML file that runs
-        the real engine full-screen, anywhere. The code follows you out.
+        Tune your own rain (glyphs, palette, speed, density) and watch it change live. When it looks
+        right, take it with you: export a single standalone HTML file that runs the real engine
+        full-screen, anywhere. The code follows you out.
       </PageHeader>
 
       <div className="grid gap-4 lg:grid-cols-[minmax(0,1fr)_360px]">
         {/* Live preview */}
         <div className="lg:sticky lg:top-16 lg:self-start">
-          <Panel
-            title="LIVE PREVIEW"
-            bodyClassName="relative min-h-[420px] p-0 lg:min-h-[560px]"
-          >
-            <div ref={previewRef} className="absolute inset-0" style={{ background: config.backgroundColor }}>
+          <Panel title="LIVE PREVIEW" bodyClassName="relative min-h-[420px] p-0 lg:min-h-[560px]">
+            <div
+              ref={previewRef}
+              className="absolute inset-0"
+              style={{ background: config.backgroundColor }}
+            >
               <MatrixRain className="block h-full w-full" config={config} />
             </div>
             <div className="pointer-events-none absolute left-3 top-3 flex items-center gap-2 text-[10px] tracking-[0.3em] text-phosphor/60">
@@ -209,14 +210,20 @@ export function ScreensaverPage() {
               min={0.02}
               max={0.3}
               step={0.01}
-              display={config.fadeAlpha <= 0.08 ? 'long' : config.fadeAlpha >= 0.2 ? 'short' : 'medium'}
+              display={
+                config.fadeAlpha <= 0.08 ? 'long' : config.fadeAlpha >= 0.2 ? 'short' : 'medium'
+              }
               onChange={(v) => update({ fadeAlpha: v })}
             />
           </Panel>
 
           <Panel title="COLORS" bodyClassName="flex flex-col gap-2.5 p-3">
             <ColorField label="TRAIL" value={config.color} onChange={(v) => update({ color: v })} />
-            <ColorField label="HEAD" value={config.headColor} onChange={(v) => update({ headColor: v })} />
+            <ColorField
+              label="HEAD"
+              value={config.headColor}
+              onChange={(v) => update({ headColor: v })}
+            />
             <ColorField
               label="BACKGROUND"
               value={config.backgroundColor}
@@ -255,8 +262,8 @@ export function ScreensaverPage() {
             </button>
             <div className="flex items-center justify-between">
               <p className="max-w-[240px] text-[10px] leading-relaxed text-phosphor/40">
-                Exports one standalone .html: no network, no install. Open it, or point an
-                OS screensaver tool at it.
+                Exports one standalone .html: no network, no install. Open it, or point an OS
+                screensaver tool at it.
               </p>
               <button
                 type="button"

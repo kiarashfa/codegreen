@@ -45,7 +45,13 @@ function StoreTap({ onStore }: { onStore: (store: SceneStore) => void }) {
 /** The bow anchor rides inside the opponent's moving root (dynamic focus). */
 function BowAnchor({ disabled, onBow }: { disabled: boolean; onBow: () => void }) {
   return (
-    <Interactable dynamic label="BOW: BEGIN PRACTICE" radius={2.6} disabled={disabled} onInteract={onBow}>
+    <Interactable
+      dynamic
+      label="BOW: BEGIN PRACTICE"
+      radius={2.6}
+      disabled={disabled}
+      onInteract={onBow}
+    >
       <mesh position={[0, 1.3, 0]} visible={false}>
         <boxGeometry args={[0.1, 0.1, 0.1]} />
       </mesh>
@@ -329,7 +335,11 @@ export default function DojoScene({ onExit }: SceneComponentProps) {
         startPractice,
         startSparring,
         phase: () => phaseRef.current,
-        state: () => ({ ...game.current.stats, attack: game.current.attack, ctl: { ...ctl.current } }),
+        state: () => ({
+          ...game.current.stats,
+          attack: game.current.attack,
+          ctl: { ...ctl.current },
+        }),
         hurt: (n: number) => {
           game.current.stats.health = n;
           setStats({ ...game.current.stats });

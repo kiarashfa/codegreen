@@ -47,9 +47,9 @@ export function AsciiPage() {
   return (
     <>
       <PageHeader code="06" title="ASCII COMPOSER">
-        Compose transmissions the way the Nebuchadnezzar would print them: oversized glyph
-        art from a hand-built terminal font. Short strings read best. Copy it into any
-        channel that still takes plain text, or save it to a file.
+        Compose transmissions the way the Nebuchadnezzar would print them: oversized glyph art from
+        a hand-built terminal font. Short strings read best. Copy it into any channel that still
+        takes plain text, or save it to a file.
       </PageHeader>
 
       <div className="grid gap-4 lg:grid-cols-[minmax(0,1fr)_240px]">

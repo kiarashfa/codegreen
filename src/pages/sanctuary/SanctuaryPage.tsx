@@ -11,9 +11,9 @@ export function SanctuaryPage() {
   return (
     <>
       <PageHeader code="04" title="SANCTUARY">
-        No timers, no objectives. Ambient feeds to leave open while you work. You are
-        posted at one vantage point inside each place. Look around; the world runs on
-        its own. Jacking in takes over your screen; ESC hands it back.
+        No timers, no objectives. Ambient feeds to leave open while you work. You are posted at one
+        vantage point inside each place. Look around; the world runs on its own. Jacking in takes
+        over your screen; ESC hands it back.
       </PageHeader>
 
       <div className="grid gap-4 sm:grid-cols-2">

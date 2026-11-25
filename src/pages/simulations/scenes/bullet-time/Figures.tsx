@@ -65,18 +65,42 @@ interface Pose {
 }
 
 const SCALARS = ['lean', 'side', 'twist', 'head', 'adv'] as const;
-const VECTORS = ['armL', 'foreL', 'armR', 'foreR', 'legL', 'shinL', 'legR', 'shinR', 'coatFL', 'coatFR', 'coatBL', 'coatBR'] as const;
+const VECTORS = [
+  'armL',
+  'foreL',
+  'armR',
+  'foreR',
+  'legL',
+  'shinL',
+  'legR',
+  'shinR',
+  'coatFL',
+  'coatFR',
+  'coatBL',
+  'coatBR',
+] as const;
 
 const OPERATOR_POSES: Record<AvatarPose, Pose> = {
   // Feet apart, weight even, hands loose and a little forward: waiting for the shot.
   ready: {
-    lean: 0.02, side: 0, twist: 0, head: 0, adv: 0,
-    armL: [0.28, -1, 0.1], foreL: [0.12, -1, 0.42],
-    armR: [-0.28, -1, 0.1], foreR: [-0.12, -1, 0.42],
-    legL: [0.2, -1, 0.02], shinL: [0.05, -1, -0.03],
-    legR: [-0.2, -1, 0.02], shinR: [-0.05, -1, -0.03],
+    lean: 0.02,
+    side: 0,
+    twist: 0,
+    head: 0,
+    adv: 0,
+    armL: [0.28, -1, 0.1],
+    foreL: [0.12, -1, 0.42],
+    armR: [-0.28, -1, 0.1],
+    foreR: [-0.12, -1, 0.42],
+    legL: [0.2, -1, 0.02],
+    shinL: [0.05, -1, -0.03],
+    legR: [-0.2, -1, 0.02],
+    shinR: [-0.05, -1, -0.03],
     // standing: the panels hang nearly straight, a little open at the front
-    coatFL: [0.05, -1, 0.04], coatFR: [-0.05, -1, 0.04], coatBL: [0.04, -1, -0.03], coatBR: [-0.04, -1, -0.03],
+    coatFL: [0.05, -1, 0.04],
+    coatFR: [-0.05, -1, 0.04],
+    coatBL: [0.04, -1, -0.03],
+    coatBR: [-0.04, -1, -0.03],
   },
   // The bend: knees driven forward, the body arched back toward horizontal,
   // arms flung wide and windmilling, the coat flying out under him.
@@ -85,51 +109,106 @@ const OPERATOR_POSES: Record<AvatarPose, Pose> = {
     // height and back over the heels, the torso arched past horizontal (head
     // below the hips), one arm thrown up to the sky, the other flung out wide.
     // Torso-frame +z is the chest, so with the torso laid back it points at the sky.
-    lean: -1.75, side: 0.1, twist: -0.18, head: -0.4, adv: 0.45,
-    armL: [0.25, 0.05, 1], foreL: [0.12, 0.35, 1],
-    armR: [-1, 0.25, -0.15], foreR: [-0.85, 0.5, -0.1],
-    legL: [0.2, -0.2, 1], shinL: [0.05, -1, 0.12],
-    legR: [-0.16, -0.25, 1], shinR: [-0.04, -1, 0.1],
+    lean: -1.75,
+    side: 0.1,
+    twist: -0.18,
+    head: -0.4,
+    adv: 0.45,
+    armL: [0.25, 0.05, 1],
+    foreL: [0.12, 0.35, 1],
+    armR: [-1, 0.25, -0.15],
+    foreR: [-0.85, 0.5, -0.1],
+    legL: [0.2, -0.2, 1],
+    shinL: [0.05, -1, 0.12],
+    legR: [-0.16, -0.25, 1],
+    shinR: [-0.04, -1, 0.1],
     // the coat hangs from the hips and trails back under him (clamped above the deck)
     // back panels trail behind him, the front panels fall open to either side
-    coatFL: [0.85, -0.5, 0.1], coatFR: [-0.85, -0.5, 0.05], coatBL: [0.45, -0.6, -0.7], coatBR: [-0.5, -0.6, -0.65],
+    coatFL: [0.85, -0.5, 0.1],
+    coatFR: [-0.85, -0.5, 0.05],
+    coatBL: [0.45, -0.6, -0.7],
+    coatBR: [-0.5, -0.6, -0.65],
   },
   // A sharp lean to HIS left (the camera's left from behind him).
   left: {
-    lean: -0.1, side: -0.75, twist: 0.25, head: 0.15, adv: 0,
-    armL: [0.85, -0.3, 0.1], foreL: [0.7, 0.3, 0.25],
-    armR: [-0.4, 0.55, -0.1], foreR: [-0.1, 0.95, 0.1],
-    legL: [0.42, -0.9, 0.1], shinL: [0.05, -1, -0.15],
-    legR: [-0.12, -1, 0.0], shinR: [-0.05, -1, -0.05],
-    coatFL: [-0.2, -1, 0.1], coatFR: [-0.55, -0.8, 0.0], coatBL: [-0.1, -1, -0.2], coatBR: [-0.5, -0.8, -0.25],
+    lean: -0.1,
+    side: -0.75,
+    twist: 0.25,
+    head: 0.15,
+    adv: 0,
+    armL: [0.85, -0.3, 0.1],
+    foreL: [0.7, 0.3, 0.25],
+    armR: [-0.4, 0.55, -0.1],
+    foreR: [-0.1, 0.95, 0.1],
+    legL: [0.42, -0.9, 0.1],
+    shinL: [0.05, -1, -0.15],
+    legR: [-0.12, -1, 0.0],
+    shinR: [-0.05, -1, -0.05],
+    coatFL: [-0.2, -1, 0.1],
+    coatFR: [-0.55, -0.8, 0.0],
+    coatBL: [-0.1, -1, -0.2],
+    coatBR: [-0.5, -0.8, -0.25],
   },
   right: {
-    lean: -0.1, side: 0.75, twist: -0.25, head: 0.15, adv: 0,
-    armL: [0.4, 0.55, -0.1], foreL: [0.1, 0.95, 0.1],
-    armR: [-0.85, -0.3, 0.1], foreR: [-0.7, 0.3, 0.25],
-    legL: [0.12, -1, 0.0], shinL: [0.05, -1, -0.05],
-    legR: [-0.42, -0.9, 0.1], shinR: [-0.05, -1, -0.15],
-    coatFL: [0.55, -0.8, 0.0], coatFR: [0.2, -1, 0.1], coatBL: [0.5, -0.8, -0.25], coatBR: [0.1, -1, -0.2],
+    lean: -0.1,
+    side: 0.75,
+    twist: -0.25,
+    head: 0.15,
+    adv: 0,
+    armL: [0.4, 0.55, -0.1],
+    foreL: [0.1, 0.95, 0.1],
+    armR: [-0.85, -0.3, 0.1],
+    foreR: [-0.7, 0.3, 0.25],
+    legL: [0.12, -1, 0.0],
+    shinL: [0.05, -1, -0.05],
+    legR: [-0.42, -0.9, 0.1],
+    shinR: [-0.05, -1, -0.15],
+    coatFL: [0.55, -0.8, 0.0],
+    coatFR: [0.2, -1, 0.1],
+    coatBL: [0.5, -0.8, -0.25],
+    coatBR: [0.1, -1, -0.2],
   },
   // Clipped: a stagger back, one hand to the shoulder.
   hit: {
-    lean: 0.35, side: -0.25, twist: 0.35, head: 0.3, adv: 0.15,
-    armL: [-0.2, -0.3, 0.9], foreL: [-0.6, 0.65, 0.2],
-    armR: [-0.5, -0.8, 0.2], foreR: [-0.3, -0.8, 0.5],
-    legL: [0.22, -0.95, 0.25], shinL: [0.02, -1, -0.3],
-    legR: [-0.22, -0.95, -0.15], shinR: [-0.04, -1, -0.15],
-    coatFL: [0.2, -1, 0.25], coatFR: [-0.2, -1, 0.25], coatBL: [0.2, -1, 0.15], coatBR: [-0.2, -1, 0.15],
+    lean: 0.35,
+    side: -0.25,
+    twist: 0.35,
+    head: 0.3,
+    adv: 0.15,
+    armL: [-0.2, -0.3, 0.9],
+    foreL: [-0.6, 0.65, 0.2],
+    armR: [-0.5, -0.8, 0.2],
+    foreR: [-0.3, -0.8, 0.5],
+    legL: [0.22, -0.95, 0.25],
+    shinL: [0.02, -1, -0.3],
+    legR: [-0.22, -0.95, -0.15],
+    shinR: [-0.04, -1, -0.15],
+    coatFL: [0.2, -1, 0.25],
+    coatFR: [-0.2, -1, 0.25],
+    coatBL: [0.2, -1, 0.15],
+    coatBR: [-0.2, -1, 0.15],
   },
 };
 
 /** The agent: square on, gun arm straight out at the operator, the other hand at his side. */
 const AGENT_POSE: Pose = {
-  lean: 0.0, side: 0, twist: 0.12, head: 0.04, adv: 0,
-  armL: [0.18, -1, 0.04], foreL: [0.08, -1, 0.15],
-  armR: [-0.12, 0.02, 1], foreR: [-0.05, 0.03, 1],
-  legL: [0.17, -1, 0.04], shinL: [0.04, -1, -0.03],
-  legR: [-0.17, -1, -0.04], shinR: [-0.04, -1, -0.03],
-  coatFL: [0, -1, 0], coatFR: [0, -1, 0], coatBL: [0, -1, 0], coatBR: [0, -1, 0],
+  lean: 0.0,
+  side: 0,
+  twist: 0.12,
+  head: 0.04,
+  adv: 0,
+  armL: [0.18, -1, 0.04],
+  foreL: [0.08, -1, 0.15],
+  armR: [-0.12, 0.02, 1],
+  foreR: [-0.05, 0.03, 1],
+  legL: [0.17, -1, 0.04],
+  shinL: [0.04, -1, -0.03],
+  legR: [-0.17, -1, -0.04],
+  shinR: [-0.04, -1, -0.03],
+  coatFL: [0, -1, 0],
+  coatFR: [0, -1, 0],
+  coatBL: [0, -1, 0],
+  coatBR: [0, -1, 0],
 };
 
 function clonePose(p: Pose): Pose {
@@ -277,7 +356,13 @@ function applyPose(rig: Rig, cur: Pose, yaw: number, lift: Object3D, breathe: nu
  * single plane lets each pixel darken once (no double-dark overlaps).
  */
 function makeShadowMaterial(): MeshBasicMaterial {
-  const m = new MeshBasicMaterial({ color: '#0d1612', transparent: true, opacity: 0.5, depthWrite: true, depthFunc: LessDepth });
+  const m = new MeshBasicMaterial({
+    color: '#0d1612',
+    transparent: true,
+    opacity: 0.5,
+    depthWrite: true,
+    depthFunc: LessDepth,
+  });
   const sun = new Vector3(...SUN_DIR).normalize();
   m.onBeforeCompile = (shader) => {
     shader.uniforms.uSun = { value: sun };
@@ -318,7 +403,9 @@ export function Operator({ ctl }: { ctl: MutableRefObject<AvatarCtl> }) {
   const cur = useMemo<Pose>(() => clonePose(OPERATOR_POSES.ready), []);
   const forced = useRef<AvatarPose | null>(null);
   if (import.meta.env.DEV) {
-    (window as unknown as Record<string, unknown>).__operatorDebug = { pose: (p: AvatarPose | null) => void (forced.current = p) };
+    (window as unknown as Record<string, unknown>).__operatorDebug = {
+      pose: (p: AvatarPose | null) => void (forced.current = p),
+    };
   }
 
   useFrame(({ clock }, rawDt) => {
@@ -330,7 +417,8 @@ export function Operator({ ctl }: { ctl: MutableRefObject<AvatarCtl> }) {
     const rate = pose === 'ready' ? 4 : pose === 'back' ? 7 : 12;
     const f = 1 - Math.exp(-rate * dt);
     for (const key of SCALARS) cur[key] += (target[key] - cur[key]) * f;
-    for (const key of VECTORS) for (let i = 0; i < 3; i++) cur[key][i] += (target[key][i] - cur[key][i]) * f;
+    for (const key of VECTORS)
+      for (let i = 0; i < 3; i++) cur[key][i] += (target[key][i] - cur[key][i]) * f;
     const t = clock.elapsedTime;
     // the coat never quite settles: a slow flutter, stronger while he moves
     const flap = 0.04 + 0.12 * Math.min(1, Math.abs(cur.lean) + Math.abs(cur.side));
@@ -434,7 +522,13 @@ export function Agent({
       ))}
       <mesh ref={flash} visible={false} renderOrder={6}>
         <planeGeometry args={[1, 1]} />
-        <meshBasicMaterial map={flashTex} transparent depthWrite={false} blending={AdditiveBlending} toneMapped={false} />
+        <meshBasicMaterial
+          map={flashTex}
+          transparent
+          depthWrite={false}
+          blending={AdditiveBlending}
+          toneMapped={false}
+        />
       </mesh>
     </group>
   );

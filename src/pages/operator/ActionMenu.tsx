@@ -19,7 +19,14 @@ const MENU_WIDTH = 232;
  * anomaly signature — so identifying the threat from its look in the rain IS
  * the game; the menu never leaks the answer.
  */
-export function ActionMenu({ x, cellWidth, containerWidth, column, onAction, onCancel }: ActionMenuProps) {
+export function ActionMenu({
+  x,
+  cellWidth,
+  containerWidth,
+  column,
+  onAction,
+  onCancel,
+}: ActionMenuProps) {
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
       if (e.key === 'Escape') {
@@ -56,8 +63,12 @@ export function ActionMenu({ x, cellWidth, containerWidth, column, onAction, onC
               onClick={() => onAction(id)}
               className="group flex w-full items-baseline gap-2 px-2 py-1.5 text-left hover:bg-phosphor/15"
             >
-              <span className="text-[10px] text-phosphor/40 group-hover:text-phosphor/70">{i + 1}</span>
-              <span className="text-xs tracking-widest text-phosphor group-hover:glow">{label}</span>
+              <span className="text-[10px] text-phosphor/40 group-hover:text-phosphor/70">
+                {i + 1}
+              </span>
+              <span className="text-xs tracking-widest text-phosphor group-hover:glow">
+                {label}
+              </span>
               <span className="ml-auto text-[10px] text-phosphor/40">{hint}</span>
             </button>
           </li>

@@ -78,7 +78,15 @@ class Rig {
   }
 
   /** Short filtered-noise burst (event SFX inside beds). */
-  burst(dur: number, vol: number, type: BiquadFilterType, from: number, to = from, q = 1, dest?: AudioNode): void {
+  burst(
+    dur: number,
+    vol: number,
+    type: BiquadFilterType,
+    from: number,
+    to = from,
+    q = 1,
+    dest?: AudioNode,
+  ): void {
     const t = this.c.currentTime;
     const src = noiseSrc(this.c);
     const f = filter(this.c, type, from, q);
@@ -93,7 +101,14 @@ class Rig {
   }
 
   /** Short pitched blip/ping. */
-  blip(f0: number, f1: number, dur: number, vol: number, type: OscillatorType = 'sine', dest?: AudioNode): void {
+  blip(
+    f0: number,
+    f1: number,
+    dur: number,
+    vol: number,
+    type: OscillatorType = 'sine',
+    dest?: AudioNode,
+  ): void {
     const t = this.c.currentTime;
     const o = osc(this.c, type, f0);
     o.frequency.exponentialRampToValueAtTime(Math.max(f1, 20), t + dur);
@@ -136,7 +151,8 @@ class Rig {
   }
 }
 
-const smooth = (p: AudioParam, c: Ctx, v: number, tc = 0.4) => p.setTargetAtTime(v, c.currentTime, tc);
+const smooth = (p: AudioParam, c: Ctx, v: number, tc = 0.4) =>
+  p.setTargetAtTime(v, c.currentTime, tc);
 
 /* ---------------- recipes ---------------- */
 
@@ -231,7 +247,10 @@ const builders: Record<string, Builder> = {
       p.connect(out);
       const n = 2 + Math.floor(Math.random() * 3);
       for (let i = 0; i < n; i++) {
-        setTimeout(() => r.blip(rand(2600, 4200), rand(1800, 3000), rand(0.06, 0.13), 0.022, 'sine', p), i * rand(120, 220));
+        setTimeout(
+          () => r.blip(rand(2600, 4200), rand(1800, 3000), rand(0.06, 0.13), 0.022, 'sine', p),
+          i * rand(120, 220),
+        );
       }
     });
     r.every(4, 12, () => {
@@ -301,7 +320,10 @@ const builders: Record<string, Builder> = {
     r.every(3, 11, () => {
       // Somebody typing, far off.
       for (let i = 0; i < 3 + Math.floor(Math.random() * 5); i++) {
-        setTimeout(() => r.burst(0.02, 0.012, 'bandpass', rand(1800, 2600), undefined, 3), i * rand(70, 160));
+        setTimeout(
+          () => r.burst(0.02, 0.012, 'bandpass', rand(1800, 2600), undefined, 3),
+          i * rand(70, 160),
+        );
       }
     });
     return { dispose: () => r.dispose() };
@@ -337,7 +359,8 @@ const builders: Record<string, Builder> = {
       r.blip(rand(500, 1100), rand(250, 500), rand(0.05, 0.1), 0.022, 'sine', verb);
     });
     r.every(18, 55, () => {
-      if (Math.random() < 0.35 + storm * 0.5) r.burst(rand(2, 4), 0.1 + storm * 0.12, 'lowpass', 700, 50, 0.7);
+      if (Math.random() < 0.35 + storm * 0.5)
+        r.burst(rand(2, 4), 0.1 + storm * 0.12, 'lowpass', 700, 50, 0.7);
     });
     // Car pass: tire wash + engine, closeness-driven.
     const tiresF = filter(c, 'bandpass', 950, 0.8);
@@ -390,7 +413,10 @@ const builders: Record<string, Builder> = {
       // Data chirps off the monitor wall; in sync mode they align and repeat.
       const n = sync > 0.5 ? 3 : 1;
       for (let i = 0; i < n; i++) {
-        setTimeout(() => r.blip(rand(1700, 3400), rand(900, 1600), 0.05, 0.02, 'square', undefined), i * 160);
+        setTimeout(
+          () => r.blip(rand(1700, 3400), rand(900, 1600), 0.05, 0.02, 'square', undefined),
+          i * 160,
+        );
       }
     });
     return {
@@ -433,7 +459,10 @@ const builders: Record<string, Builder> = {
       const turn = () => {
         speaking = !speaking && Math.random() < 0.75 * density;
         vg.gain.setTargetAtTime(speaking ? 0.045 : 0.0, c.currentTime, 0.25);
-        r.timers[slot] = window.setTimeout(turn, rand(speaking ? 1.6 : 0.6, speaking ? 5 : 4) * 1000);
+        r.timers[slot] = window.setTimeout(
+          turn,
+          rand(speaking ? 1.6 : 0.6, speaking ? 5 : 4) * 1000,
+        );
       };
       r.timers[slot] = window.setTimeout(turn, rand(200, 2500));
     }

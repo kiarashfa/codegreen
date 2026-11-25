@@ -1,6 +1,15 @@
 import { useMemo, useRef, type MutableRefObject } from 'react';
 import { useFrame } from '@react-three/fiber';
-import { AdditiveBlending, LatheGeometry, Quaternion, Vector2, Vector3, type Group, type Mesh, type MeshBasicMaterial } from 'three';
+import {
+  AdditiveBlending,
+  LatheGeometry,
+  Quaternion,
+  Vector2,
+  Vector3,
+  type Group,
+  type Mesh,
+  type MeshBasicMaterial,
+} from 'three';
 
 export type DodgeDir = 'back' | 'left' | 'right';
 
@@ -193,7 +202,14 @@ export function BulletsView({
           ))}
           <mesh ref={(m) => void (sparks.current[i] = m)} visible={false}>
             <sphereGeometry args={[0.025, 8, 8]} />
-            <meshBasicMaterial color="#fff3dc" transparent opacity={0.85} blending={AdditiveBlending} depthWrite={false} toneMapped={false} />
+            <meshBasicMaterial
+              color="#fff3dc"
+              transparent
+              opacity={0.85}
+              blending={AdditiveBlending}
+              depthWrite={false}
+              toneMapped={false}
+            />
           </mesh>
         </group>
       ))}

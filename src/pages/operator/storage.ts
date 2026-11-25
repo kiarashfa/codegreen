@@ -55,9 +55,10 @@ export function loadCareer(): CareerStats {
 }
 
 /** Fold a finished shift into career stats, persist, and return the update. */
-export function recordShift(
-  result: Omit<ShiftResult, 'newBestScore'>,
-): { career: CareerStats; newBestScore: boolean } {
+export function recordShift(result: Omit<ShiftResult, 'newBestScore'>): {
+  career: CareerStats;
+  newBestScore: boolean;
+} {
   const career = loadCareer();
   const newBestScore = result.score > career.bestScore && career.shiftsCompleted > 0;
   career.shiftsCompleted += 1;

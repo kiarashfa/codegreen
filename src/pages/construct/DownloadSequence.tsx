@@ -77,9 +77,7 @@ export function DownloadSequence({ lesson, onComplete }: DownloadSequenceProps) 
                   <span className="text-loaded">ok</span>
                 </li>
               ))}
-              {revealed < modules.length && (
-                <li className="cursor-blink text-ink/40">▮</li>
-              )}
+              {revealed < modules.length && <li className="cursor-blink text-ink/40">▮</li>}
             </ul>
             <button
               type="button"

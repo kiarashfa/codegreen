@@ -12,7 +12,10 @@ interface RendererLookProps {
  * Per-scene renderer grade. Mount once inside a scene; restores the previous
  * settings on unmount so scenes cannot leak their look into each other.
  */
-export function RendererLook({ toneMapping = NeutralToneMapping, exposure = 1 }: RendererLookProps) {
+export function RendererLook({
+  toneMapping = NeutralToneMapping,
+  exposure = 1,
+}: RendererLookProps) {
   const gl = useThree((state) => state.gl);
   useLayoutEffect(() => {
     const previous = { toneMapping: gl.toneMapping, exposure: gl.toneMappingExposure };

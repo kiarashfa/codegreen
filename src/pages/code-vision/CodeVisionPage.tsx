@@ -70,10 +70,10 @@ export function CodeVisionPage() {
   return (
     <>
       <PageHeader code="07" title="CODE VISION">
-        The operator&apos;s gift: to stop seeing the render and start seeing the code
-        underneath it. Point the hardline at your own feed and watch it resolve into falling
-        green glyphs, brightness and edges picked out in characters, the way Neo learned to
-        read the world. Local only: the image never leaves this machine.
+        The operator&apos;s gift: to stop seeing the render and start seeing the code underneath it.
+        Point the hardline at your own feed and watch it resolve into falling green glyphs,
+        brightness and edges picked out in characters, the way Neo learned to read the world. Local
+        only: the image never leaves this machine.
       </PageHeader>
 
       <div className="grid gap-4 lg:grid-cols-[minmax(0,1fr)_260px]">
@@ -168,9 +168,9 @@ export function CodeVisionPage() {
           <section className="border border-phosphor/20 bg-terminal/60 p-3 text-[11px] leading-relaxed text-phosphor/55">
             <p className="mb-1 tracking-[0.2em] text-phosphor/70">/// PRIVACY</p>
             <p>
-              The camera stream is processed entirely on this device, in the browser&apos;s
-              graphics pipeline. Nothing is uploaded, stored, or sent over any network. Close
-              the feed (or leave the section) to release the camera.
+              The camera stream is processed entirely on this device, in the browser&apos;s graphics
+              pipeline. Nothing is uploaded, stored, or sent over any network. Close the feed (or
+              leave the section) to release the camera.
             </p>
           </section>
         </div>
@@ -210,8 +210,8 @@ function FeedPlaceholder({
       <div className="max-w-sm px-6 text-center">
         <p className="text-sm tracking-[0.2em] text-phosphor/80">FEED REFUSED</p>
         <p className="mt-2 text-xs leading-relaxed text-phosphor/55">
-          Camera access was blocked. Allow it in your browser&apos;s site settings (the camera
-          icon in the address bar), then reopen the feed.
+          Camera access was blocked. Allow it in your browser&apos;s site settings (the camera icon
+          in the address bar), then reopen the feed.
         </p>
         <button
           type="button"
@@ -229,9 +229,9 @@ function FeedPlaceholder({
       <div className="max-w-sm px-6 text-center">
         <p className="text-sm tracking-[0.2em] text-phosphor/80">NO HARDLINE</p>
         <p className="mt-2 text-xs leading-relaxed text-phosphor/55">
-          This browser won&apos;t expose a camera here. Camera access needs a secure context:
-          run the site over <span className="text-phosphor/80">localhost</span> or https rather
-          than a <span className="text-phosphor/80">file://</span> path.
+          This browser won&apos;t expose a camera here. Camera access needs a secure context: run
+          the site over <span className="text-phosphor/80">localhost</span> or https rather than a{' '}
+          <span className="text-phosphor/80">file://</span> path.
         </p>
       </div>
     );

@@ -77,7 +77,10 @@ function applyLightmap(material: MeshStandardMaterial, lightmap: Texture, reflec
   material.lightMapIntensity = LIGHT_RANGE * Math.PI;
   material.envMapIntensity = reflections;
   material.onBeforeCompile = (shader) => {
-    shader.fragmentShader = shader.fragmentShader.replace('#include <lights_fragment_maps>', LIGHTMAP_CHUNK);
+    shader.fragmentShader = shader.fragmentShader.replace(
+      '#include <lights_fragment_maps>',
+      LIGHTMAP_CHUNK,
+    );
   };
   material.customProgramCacheKey = () => 'dojo-lightmapped';
   material.needsUpdate = true;

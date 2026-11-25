@@ -26,7 +26,8 @@ export function RedDressHud({ phase, attempts, hintsUsed, detectionRef }: RedDre
       const d = detectionRef.current;
       wrap.style.opacity = d > 4 ? '1' : '0';
       fill.style.width = `${Math.min(100, d).toFixed(1)}%`;
-      fill.style.backgroundColor = d > 65 ? '#ff5f56' : d > 35 ? '#ffb020' : 'var(--color-phosphor)';
+      fill.style.backgroundColor =
+        d > 65 ? '#ff5f56' : d > 35 ? '#ffb020' : 'var(--color-phosphor)';
     };
     raf = requestAnimationFrame(tick);
     return () => cancelAnimationFrame(raf);
@@ -105,13 +106,14 @@ export function WinOverlay({
   return (
     <div className="absolute inset-0 z-10 flex items-center justify-center bg-terminal/85 p-4">
       <div className="w-full max-w-md border border-phosphor/40 bg-terminal/95 p-6">
-        <p className="text-[10px] tracking-[0.4em] text-phosphor-dim">AWARENESS PROGRAM :: COMPLETE</p>
+        <p className="text-[10px] tracking-[0.4em] text-phosphor-dim">
+          AWARENESS PROGRAM :: COMPLETE
+        </p>
         <h2 className="glow mt-1 text-2xl tracking-[0.25em] text-phosphor">PROGRAM HALTED</h2>
         <p className="mt-3 text-xs leading-relaxed text-phosphor/60">
-          You looked at everything and lingered on nothing, and you picked him out before
-          he picked you. That's the whole lesson: the street is full of things built to be
-          looked at, and anyone you have not unplugged can become one of them. Stay the one
-          doing the looking.
+          You looked at everything and lingered on nothing, and you picked him out before he picked
+          you. That's the whole lesson: the street is full of things built to be looked at, and
+          anyone you have not unplugged can become one of them. Stay the one doing the looking.
         </p>
         <dl className="mt-4 space-y-1 border-t border-phosphor/20 pt-3 text-xs text-phosphor/70">
           {rows.map(([k, v]) => (

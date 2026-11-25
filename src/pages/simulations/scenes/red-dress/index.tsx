@@ -30,13 +30,16 @@ const WALK_SIGNAL_SEC = 2.6;
 
 const HINTS = [
   'Everyone on this street is going somewhere. One of them is only ever watching.',
-  'The crowd bobs, sways, wastes motion. Agents don\'t. Watch the shoulders, and the ear.',
+  "The crowd bobs, sways, wastes motion. Agents don't. Watch the shoulders, and the ear.",
 ];
 
 /** The guide, a few paces ahead: [progress north of the start in metres, line]. */
 const LESSON: [number, string][] = [
   [3, 'GUIDE: "Keep up. Read every face you pass. Your feet know the way."'],
-  [30, 'GUIDE: "Every one of them is still wired in. Any of them can be turned against you in a heartbeat."'],
+  [
+    30,
+    'GUIDE: "Every one of them is still wired in. Any of them can be turned against you in a heartbeat."',
+  ],
   [62, 'GUIDE: "Whatever just pulled your eye is exactly what they are counting on."'],
 ];
 
@@ -185,7 +188,13 @@ function EggAnchor({
   });
   return (
     <group ref={group}>
-      <Interactable dynamic label="INTRODUCE YOURSELF" radius={2.4} disabled={!enabled} onInteract={onMeet}>
+      <Interactable
+        dynamic
+        label="INTRODUCE YOURSELF"
+        radius={2.4}
+        disabled={!enabled}
+        onInteract={onMeet}
+      >
         <mesh position={[0, 1.4, 0]} visible={false}>
           <boxGeometry args={[0.1, 0.1, 0.1]} />
         </mesh>
@@ -317,7 +326,7 @@ export default function RedDressScene({ onExit }: SceneComponentProps) {
           ctl.current.hintRingUntil = performance.now() + 2600;
           storeRef.current?.toast('There.', 2000);
         } else {
-          storeRef.current?.toast('One more honest try first. Then I\'ll point.', 3200);
+          storeRef.current?.toast("One more honest try first. Then I'll point.", 3200);
           return used;
         }
         return used + 1;
@@ -336,7 +345,11 @@ export default function RedDressScene({ onExit }: SceneComponentProps) {
         eggTimer: () => eggTimerRef.current,
         ctl: () => ctl.current,
         agent: () => ({ x: ctl.current.agent.x, z: ctl.current.agent.z }),
-        woman: () => ({ x: ctl.current.woman.x, z: ctl.current.woman.z, active: ctl.current.woman.active }),
+        woman: () => ({
+          x: ctl.current.woman.x,
+          z: ctl.current.woman.z,
+          active: ctl.current.woman.active,
+        }),
         clock: () => clockRef.current,
         store: () => storeRef.current,
         spot: onSpotted,
@@ -354,7 +367,9 @@ export default function RedDressScene({ onExit }: SceneComponentProps) {
       spawn={SPAWN}
       far={FAR}
       colliders={phase === 'program' ? [] : COLLIDERS}
-      platforms={phase === 'program' ? [{ minX: -20, maxX: 20, minZ: -20, maxZ: 20, y: 0 }] : PLATFORMS}
+      platforms={
+        phase === 'program' ? [{ minX: -20, maxX: 20, minZ: -20, maxZ: 20, y: 0 }] : PLATFORMS
+      }
       player={{ sprint: { maxSpeed: 5, rampSec: 1 } }}
       onExit={onExit}
       overlay={
@@ -374,7 +389,12 @@ export default function RedDressScene({ onExit }: SceneComponentProps) {
       hud={
         <>
           <StoreTap onStore={(s) => void (storeRef.current = s)} />
-          <RedDressHud phase={phase} attempts={attempts} hintsUsed={hintsUsed} detectionRef={detectionRef} />
+          <RedDressHud
+            phase={phase}
+            attempts={attempts}
+            hintsUsed={hintsUsed}
+            detectionRef={detectionRef}
+          />
           {flashWhite && <div className="absolute inset-0 z-30 bg-white" />}
         </>
       }

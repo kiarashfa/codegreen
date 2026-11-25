@@ -19,8 +19,8 @@ export const RIFLES: WeaponEntry[] = [
     category: 'rifles',
     spec: 'United States · 1964 · 5.56×45mm · direct-impingement gas, select fire',
     body: [
-      'Eugene Stoner\'s AR-15 broke every convention of 1950s rifle-making: aircraft aluminum receivers, plastic furniture, and a tiny high-velocity .22-caliber cartridge in place of full-power .30. The Army adopted it as the M16 during Vietnam, where an early scandal (a propellant change plus the myth that it never needed cleaning) caused fouling failures until chrome-lined bores and cleaning kits fixed its reputation.',
-      'Stoner\'s direct-impingement system pipes gas straight into the bolt carrier rather than pushing a piston, keeping reciprocating mass light and in line with the shooter\'s shoulder, a big part of why the platform is so flat-shooting and easy to control. Its M4 descendants still arm the United States and much of NATO.',
+      "Eugene Stoner's AR-15 broke every convention of 1950s rifle-making: aircraft aluminum receivers, plastic furniture, and a tiny high-velocity .22-caliber cartridge in place of full-power .30. The Army adopted it as the M16 during Vietnam, where an early scandal (a propellant change plus the myth that it never needed cleaning) caused fouling failures until chrome-lined bores and cleaning kits fixed its reputation.",
+      "Stoner's direct-impingement system pipes gas straight into the bolt carrier rather than pushing a piston, keeping reciprocating mass light and in line with the shooter's shoulder, a big part of why the platform is so flat-shooting and easy to control. Its M4 descendants still arm the United States and much of NATO.",
     ],
     archetype: 'rifle',
     fire: { ...FIRE_BY_ARCHETYPE.rifle, spread: 0.0045 },
@@ -55,7 +55,7 @@ export const RIFLES: WeaponEntry[] = [
     category: 'rifles',
     spec: 'Soviet Union · 1945 · 7.62×39mm · short-stroke gas, fixed magazine',
     body: [
-      'Sergei Simonov\'s carbine introduced the 7.62×39mm intermediate cartridge to Soviet service, arriving just before the AK-47 made it a transitional design almost overnight. The USSR moved on quickly, but licensed production in China and across the Eastern Bloc kept the SKS in the field for decades and made it one of the most widely distributed rifles on Earth.',
+      "Sergei Simonov's carbine introduced the 7.62×39mm intermediate cartridge to Soviet service, arriving just before the AK-47 made it a transitional design almost overnight. The USSR moved on quickly, but licensed production in China and across the Eastern Bloc kept the SKS in the field for decades and made it one of the most widely distributed rifles on Earth.",
       'It is a semi-automatic with a fixed ten-round magazine fed by stripper clips, a folding bayonet under the barrel, and traditional wooden furniture: the last of the old-world service carbines, built at the exact moment the assault rifle replaced them.',
     ],
     archetype: 'rifle',
@@ -85,7 +85,8 @@ export const SHOTGUNS: WeaponEntry[] = [
       'The Sporting Purpose Automatic Shotgun (a name chosen with importers in mind; it was designed for police and military use) can switch between gas-operated semi-automatic fire for full-power loads and manual pump operation for low-pressure specialty rounds like tear gas or beanbags.',
       'The dual mode made it heavy and complex, and its folding stock with the distinctive over-arm hook made it look like nothing else, which is why filmmakers adored it. Its menacing profile made it one of the most-cast shotguns in action cinema history.',
     ],
-    filmNote: 'A fixture of 80s–90s action films; widely documented among the lobby scene\'s arsenal.',
+    filmNote:
+      "A fixture of 80s–90s action films; widely documented among the lobby scene's arsenal.",
     archetype: 'shotgun',
     fire: { ...FIRE_BY_ARCHETYPE.shotgun, intervalMs: 500 },
   },
@@ -96,7 +97,7 @@ export const SHOTGUNS: WeaponEntry[] = [
     spec: 'Various · 19th century · 12 gauge · side-by-side break action',
     body: [
       'The short-barreled double gun that rode shotgun, literally: the phrase comes from the guard seated beside a stagecoach driver with one of these across his lap. Two barrels, two triggers, break-action loading: a design so simple it has never needed improvement.',
-      'With no gas system, no magazine, and no cycling to fail, the double gun\'s two instant shots remain the most reliable payload delivery firearms have ever managed. Every hinge-action shotgun made today is its direct descendant.',
+      "With no gas system, no magazine, and no cycling to fail, the double gun's two instant shots remain the most reliable payload delivery firearms have ever managed. Every hinge-action shotgun made today is its direct descendant.",
     ],
     archetype: 'double',
     fire: FIRE_BY_ARCHETYPE.double,
@@ -162,7 +163,7 @@ export const PRECISION: WeaponEntry[] = [
     spec: 'United States · 1962 · .308 Win and others · bolt action',
     body: [
       'The bedrock of American precision shooting. Remington\'s 1962 action enclosed the cartridge head in what marketing called "three rings of steel" (bolt face, chamber, and receiver ring), producing a stiff, concentric action that gunsmiths found ideal to build accurate rifles around.',
-      'Both the US Army\'s M24 and the Marine Corps\' M40 sniper rifles are built on the 700 action, and millions of civilian hunting rifles share it. When a police marksman or a custom rifle builder starts a project, this is still the default starting point.',
+      "Both the US Army's M24 and the Marine Corps' M40 sniper rifles are built on the 700 action, and millions of civilian hunting rifles share it. When a police marksman or a custom rifle builder starts a project, this is still the default starting point.",
     ],
     archetype: 'sniper',
     fire: FIRE_BY_ARCHETYPE.sniper,
@@ -173,7 +174,7 @@ export const PRECISION: WeaponEntry[] = [
     category: 'precision',
     spec: 'Soviet Union · 1963 · 7.62×54mmR · short-stroke gas, semi-automatic',
     body: [
-      'The SVD invented a category. Where Western doctrine kept bolt-action sniper rifles for specialists, the Soviets issued Yevgeny Dragunov\'s slim semi-automatic to one designated marksman in every platoon, extending accurate fire to 600–800 meters as an organic part of ordinary infantry.',
+      "The SVD invented a category. Where Western doctrine kept bolt-action sniper rifles for specialists, the Soviets issued Yevgeny Dragunov's slim semi-automatic to one designated marksman in every platoon, extending accurate fire to 600–800 meters as an organic part of ordinary infantry.",
       'It fires the full-power 7.62×54mmR (a cartridge in service since 1891) through a short-stroke gas system, wearing the PSO-1 scope with its rangefinding reticle. Long, light, and quick to shoulder, it trades match-grade precision for speed and reach: exactly the job it was designed to do.',
     ],
     archetype: 'sniper',

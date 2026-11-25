@@ -11,9 +11,7 @@ export function TerminalNav() {
   return (
     <nav className="sticky top-0 z-30 border-b border-phosphor/30 bg-terminal/85 backdrop-blur-sm">
       <div className="mx-auto flex w-full max-w-6xl flex-wrap items-baseline gap-x-4 gap-y-1 px-4 py-2 text-xs sm:px-6 sm:text-sm">
-        <span className="mr-2 whitespace-nowrap text-phosphor-dim">
-          operator@nebuchadnezzar:~$
-        </span>
+        <span className="mr-2 whitespace-nowrap text-phosphor-dim">operator@nebuchadnezzar:~$</span>
         {LINKS.map(({ to, code, label, end }) => (
           <NavLink
             key={to}

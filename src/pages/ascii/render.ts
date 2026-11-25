@@ -148,6 +148,8 @@ export function renderAscii(text: string, style: AsciiStyle, seed = 0): string {
   const rng = mulberry32(seed || 1);
   const blocks = source
     .split('\n')
-    .map((line) => (style === 'outline' ? outlineLine(line) : styleLine(lineGrid(line), style, rng)));
+    .map((line) =>
+      style === 'outline' ? outlineLine(line) : styleLine(lineGrid(line), style, rng),
+    );
   return blocks.join('\n\n');
 }

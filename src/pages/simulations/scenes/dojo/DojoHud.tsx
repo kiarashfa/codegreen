@@ -80,13 +80,19 @@ export function DojoHud({ phase, callout, stats, practiceCounts, flash, telegrap
       {flash === 'hit' && (
         <div
           className="pointer-events-none absolute inset-0"
-          style={{ background: 'radial-gradient(ellipse at center, transparent 40%, rgba(160,20,20,0.5) 92%)' }}
+          style={{
+            background:
+              'radial-gradient(ellipse at center, transparent 40%, rgba(160,20,20,0.5) 92%)',
+          }}
         />
       )}
       {flash === 'counter' && (
         <div
           className="pointer-events-none absolute inset-0"
-          style={{ background: 'radial-gradient(ellipse at center, transparent 40%, rgba(0,255,65,0.18) 95%)' }}
+          style={{
+            background:
+              'radial-gradient(ellipse at center, transparent 40%, rgba(0,255,65,0.18) 95%)',
+          }}
         />
       )}
 
@@ -137,7 +143,9 @@ export function DojoHud({ phase, callout, stats, practiceCounts, flash, telegrap
             <p className={healthFrac < 0.35 ? 'text-[#ff5f56]' : 'text-phosphor/60'}>
               CONDITION {Math.round(stats.health)}%
             </p>
-            <p className={`text-sm leading-none ${healthFrac < 0.35 ? 'text-[#ff5f56]' : 'text-phosphor'}`}>
+            <p
+              className={`text-sm leading-none ${healthFrac < 0.35 ? 'text-[#ff5f56]' : 'text-phosphor'}`}
+            >
               {'▓'.repeat(healthBlocks)}
               <span className="text-phosphor/20">{'░'.repeat(20 - healthBlocks)}</span>
             </p>

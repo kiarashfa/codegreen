@@ -48,8 +48,7 @@ export const SANCTUARY_SCENES: SanctuarySceneDef[] = [
   {
     id: 'tea-house',
     title: 'TEA HOUSE',
-    blurb:
-      'An upstairs room in Chinatown. Paper windows, tea for two, and nobody keeping score.',
+    blurb: 'An upstairs room in Chinatown. Paper windows, tea for two, and nobody keeping score.',
     load: () => import('./scenes/tea-house'),
   },
   {

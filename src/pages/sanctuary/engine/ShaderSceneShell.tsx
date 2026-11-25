@@ -56,16 +56,20 @@ export function ShaderSceneShell({
   lockedRef.current = locked;
 
   const showToast = useMemo(
-    () => (text: string, ms = 3600) => {
+    () =>
+      (text: string, ms = 3600) => {
+        if (toastTimer.current) clearTimeout(toastTimer.current);
+        setToast(text);
+        toastTimer.current = setTimeout(() => setToast(null), ms);
+      },
+    [],
+  );
+  useEffect(
+    () => () => {
       if (toastTimer.current) clearTimeout(toastTimer.current);
-      setToast(text);
-      toastTimer.current = setTimeout(() => setToast(null), ms);
     },
     [],
   );
-  useEffect(() => () => {
-    if (toastTimer.current) clearTimeout(toastTimer.current);
-  }, []);
 
   // The one interaction: click while viewing adjusts the ambience.
   useEffect(() => {

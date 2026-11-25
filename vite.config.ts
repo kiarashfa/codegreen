@@ -96,7 +96,9 @@ function headBlock(base: string, page: PageMeta, opts: { noindex?: boolean } = {
   const lines = [
     `<title>${title}</title>`,
     `<meta name="description" content="${description}" />`,
-    opts.noindex ? '<meta name="robots" content="noindex" />' : `<link rel="canonical" href="${url}" />`,
+    opts.noindex
+      ? '<meta name="robots" content="noindex" />'
+      : `<link rel="canonical" href="${url}" />`,
     `<meta name="theme-color" content="${SITE.themeColor}" />`,
     `<link rel="icon" type="image/svg+xml" href="${base}favicon.svg" />`,
     `<link rel="apple-touch-icon" href="${base}apple-touch-icon.png" />`,
@@ -218,7 +220,8 @@ function sitePlugin(): Plugin {
       const shell = readFileSync(resolve(outDir, 'index.html'), 'utf8');
       const start = shell.indexOf(HEAD_START);
       const end = shell.indexOf(HEAD_END);
-      if (start < 0 || end < start) throw new Error('constyx:site: head markers missing from built index.html');
+      if (start < 0 || end < start)
+        throw new Error('constyx:site: head markers missing from built index.html');
       const render = (page: PageMeta, opts?: { noindex?: boolean }) =>
         shell.slice(0, start) + headBlock(base, page, opts) + shell.slice(end + HEAD_END.length);
 
@@ -229,7 +232,10 @@ function sitePlugin(): Plugin {
       }
       writeFileSync(
         resolve(outDir, '404.html'),
-        render({ path: '/404', title: `${SITE.name} · Not Found`, description: SITE.description }, { noindex: true }),
+        render(
+          { path: '/404', title: `${SITE.name} · Not Found`, description: SITE.description },
+          { noindex: true },
+        ),
       );
       // Fixed name and location: the origin's robots.txt (kiarashfa.github.io)
       // lists `<origin><base>sitemap-index.xml` for every project. Don't rename.
@@ -238,7 +244,9 @@ function sitePlugin(): Plugin {
   };
 }
 
-const pkg = JSON.parse(readFileSync(resolve(rootDir, 'package.json'), 'utf8')) as { version: string };
+const pkg = JSON.parse(readFileSync(resolve(rootDir, 'package.json'), 'utf8')) as {
+  version: string;
+};
 
 // Dev serves from '/'; the production build (and `vite preview` of it) is
 // served from the GitHub Pages project path (`SITE.basePath`), so absolute

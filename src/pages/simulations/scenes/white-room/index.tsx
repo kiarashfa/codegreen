@@ -92,12 +92,36 @@ function VoidLight() {
   return (
     <Environment resolution={256} frames={1}>
       <color attach="background" args={['#b9beb9']} />
-      <Lightformer form="rect" intensity={2.6} position={[0, 7, 0]} rotation-x={Math.PI / 2} scale={[16, 16, 1]} />
+      <Lightformer
+        form="rect"
+        intensity={2.6}
+        position={[0, 7, 0]}
+        rotation-x={Math.PI / 2}
+        scale={[16, 16, 1]}
+      />
       <Lightformer form="rect" intensity={1.5} position={[0, 3, 9]} scale={[18, 6, 1]} />
       <Lightformer form="rect" intensity={1.1} position={[0, 3, -9]} scale={[18, 6, 1]} />
-      <Lightformer form="rect" intensity={1.1} position={[-9, 3, 0]} rotation-y={Math.PI / 2} scale={[18, 6, 1]} />
-      <Lightformer form="rect" intensity={1.1} position={[9, 3, 0]} rotation-y={Math.PI / 2} scale={[18, 6, 1]} />
-      <Lightformer form="rect" intensity={0.9} position={[0, -4, 0]} rotation-x={Math.PI / 2} scale={[30, 30, 1]} />
+      <Lightformer
+        form="rect"
+        intensity={1.1}
+        position={[-9, 3, 0]}
+        rotation-y={Math.PI / 2}
+        scale={[18, 6, 1]}
+      />
+      <Lightformer
+        form="rect"
+        intensity={1.1}
+        position={[9, 3, 0]}
+        rotation-y={Math.PI / 2}
+        scale={[18, 6, 1]}
+      />
+      <Lightformer
+        form="rect"
+        intensity={0.9}
+        position={[0, -4, 0]}
+        rotation-x={Math.PI / 2}
+        scale={[30, 30, 1]}
+      />
     </Environment>
   );
 }
@@ -119,7 +143,9 @@ function RoomContents({ onSwitchOn }: { onSwitchOn: () => void }) {
               label="INSPECT CHAIR"
               radius={2.3}
               onInteract={() =>
-                store.toast('Oxblood leather, cracked and button-tufted. Older than the simulation pretending to contain it.')
+                store.toast(
+                  'Oxblood leather, cracked and button-tufted. Older than the simulation pretending to contain it.',
+                )
               }
             >
               <primitive object={chair} />
@@ -128,7 +154,9 @@ function RoomContents({ onSwitchOn }: { onSwitchOn: () => void }) {
           <Interactable
             label="INSPECT REMOTE"
             radius={1.9}
-            onInteract={() => store.toast('One button would be enough. It has several, for your comfort.')}
+            onInteract={() =>
+              store.toast('One button would be enough. It has several, for your comfort.')
+            }
           >
             <primitive object={room.table} />
           </Interactable>
