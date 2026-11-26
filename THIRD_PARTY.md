@@ -34,7 +34,7 @@ A subset of Share Tech Mono is also bundled in `scripts/brand/fonts/` (license t
 
 | Name | Used for | Terms |
 | --- | --- | --- |
-| Google Analytics | Counting visits | Google's terms for Google Analytics |
+| Google Analytics | Counting visits, only if the visitor accepts it in the cookie bar | Google's terms for Google Analytics |
 | YouTube (privacy-enhanced mode) | The video on the White Room television, loaded only when the visitor switches it on | YouTube's terms |
 
 ## Media

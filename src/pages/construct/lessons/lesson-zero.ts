@@ -132,7 +132,7 @@ export const lessonZero: Lesson = {
         },
         {
           type: 'paragraph',
-          text: "The one signal that does leave the ship is visitor statistics. The site uses **Google Analytics** to count visits (which pages are opened, roughly from where, on what kind of device), and Google sets its own cookies to do it. It does not see your scores, your lessons, or anything you type. Code Vision's camera feed never leaves your device at all.",
+          text: "The one signal that can leave the ship is visitor statistics, and only if you accept it in the cookie bar. Then **Google Analytics** counts visits (the page, roughly where from, your browser type). If you decline, it is never loaded. It does not see your scores, your lessons, or anything you type, and you can change your answer at any time with Cookie settings in the footer. Code Vision's camera feed never leaves your device at all.",
         },
         {
           type: 'callout',

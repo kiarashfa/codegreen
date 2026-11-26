@@ -28,6 +28,9 @@ export function SiteFooter() {
           <Link to="/about" className={linkClass}>
             About
           </Link>
+          <button type="button" data-consent-open className={`${linkClass} cursor-pointer`}>
+            Cookie settings
+          </button>
           <a href={SITE.repoUrl} target="_blank" rel="noopener" className={linkClass}>
             Source code
           </a>

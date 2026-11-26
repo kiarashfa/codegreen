@@ -1,5 +1,5 @@
-import type { ReactNode } from 'react';
-import { Link } from 'react-router-dom';
+import { useEffect, type ReactNode } from 'react';
+import { Link, useLocation } from 'react-router-dom';
 import { Panel } from '../../components/Panel';
 import { SITE } from '../../site/config';
 import { SECTIONS } from '../../site/routes';
@@ -38,6 +38,14 @@ function External({ href, children }: { href: string; children: ReactNode }) {
 
 /** What the console is, who runs it, what it keeps, and how to support it. */
 export function AboutPage() {
+  const { hash } = useLocation();
+
+  // Deep links such as /about#privacy: the section only exists once the page has rendered, so the
+  // browser's own anchor scroll misses it.
+  useEffect(() => {
+    if (hash.length > 1) document.getElementById(hash.slice(1))?.scrollIntoView();
+  }, [hash]);
+
   return (
     <>
       <header className="mb-6">
@@ -79,7 +87,7 @@ export function AboutPage() {
             </div>
           </Panel>
 
-          <Panel title="DATA & PRIVACY">
+          <Panel id="privacy" title="DATA & PRIVACY" className="scroll-mt-14">
             <div className={prose}>
               <p>
                 <span className="text-phosphor">Your progress stays on this device.</span> Operator
@@ -88,11 +96,15 @@ export function AboutPage() {
                 clearing this site&apos;s data wipes it.
               </p>
               <p>
-                <span className="text-phosphor">Visitor statistics.</span> The site uses Google
-                Analytics to count visits: which pages are opened, roughly from where, and on what
-                kind of device. Google sets its own cookies to do this. It does not receive your
-                scores, your lessons, or anything you type. Blocking it in your browser breaks
-                nothing here.
+                <span className="text-phosphor">Analytics.</span> If you accept analytics in the
+                cookie bar, Google Analytics counts visits to this site: the page, which part of the
+                world you visit from and your browser type. It never receives your progress and
+                anything you type here, and if you decline it is not loaded at all. One answer
+                covers every project on kiarashfa.github.io. You can change it at any time:{' '}
+                <button type="button" data-consent-open className={`${inlineLink} cursor-pointer`}>
+                  Cookie settings
+                </button>
+                .
               </p>
               <p>
                 <span className="text-phosphor">Your camera.</span> Code Vision processes the feed
@@ -103,6 +115,14 @@ export function AboutPage() {
               <p>
                 <span className="text-phosphor">Embedded video.</span> The television in the White
                 Room plays a YouTube video (privacy-enhanced mode), only once you switch it on.
+              </p>
+              <p>
+                Questions about privacy? Open an issue on{' '}
+                <External href={`${SITE.repoUrl}/issues`}>GitHub</External> or write to{' '}
+                <a href="mailto:kiarashfa@gmail.com" className={inlineLink}>
+                  kiarashfa@gmail.com
+                </a>
+                .
               </p>
             </div>
           </Panel>

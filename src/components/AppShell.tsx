@@ -4,11 +4,12 @@ import { MatrixRain, ambientRainConfig } from '../engine/rain';
 import { getRouteMeta } from '../site/routes';
 import { TerminalNav } from './TerminalNav';
 import { SiteFooter } from './SiteFooter';
+import ConsentBar from './ConsentBar';
 
 /**
  * Persistent chrome for every route: one shared ambient rain layer, a dimming
  * veil (lighter on the landing page so the rain reads full-bleed), CRT
- * overlay, terminal nav, and the attribution footer.
+ * overlay, terminal nav, the attribution footer, and the cookie bar.
  *
  * The CRT overlay (scanlines + vignette) is deliberately DROPPED on the
  * immersive Simulations/Sanctuary scene routes (`/simulations/:id`, `/sanctuary/:id`):
@@ -50,6 +51,8 @@ export function AppShell() {
       {!isImmersiveScene && (
         <div aria-hidden="true" className="crt-overlay pointer-events-none fixed inset-0 z-20" />
       )}
+
+      <ConsentBar />
     </div>
   );
 }
