@@ -66,6 +66,8 @@ Scene geometry is original modeling. The Poly Haven maps below are blended into 
 
 ### Character base mesh (CC0, MakeHuman)
 
+MakeHuman's [license terms](https://static.makehumancommunity.org/about/license.html) place base-mesh assets under CC0 1.0.
+
 | File | Source | Used in |
 | --- | --- | --- |
 | `src/pages/simulations/scenes/dojo/assets/opponent.glb` | [MakeHuman](http://www.makehumancommunity.org) base mesh, morph targets and skin weights (hm08, released as CC0) | Dojo sparring partner: head, hands and feet. Clothing, rig reduction and textures are original work. |
@@ -77,7 +79,7 @@ Scene geometry is original modeling. The Poly Haven maps below are blended into 
 
 These works served only as references while the scenes were built. None of them is included in the repository or on the site; they are listed for credit.
 
-- "The Matrix - Neo's Office" 3D recreation renders by Adrien Isakovic: staging reference for the MetaCortex scene.
+- "The Matrix - Neo's Office" 3D recreation renders by [Adrien Isakovic](https://therookies.co/entries/33226): staging reference for the MetaCortex scene.
 - Film stills from *The Matrix* (1999), © Warner Bros.: prop and staging reference for the White Room (wingback armchairs, console television, wine table).
 - Film stills from *The Matrix* (1999), © Warner Bros.: staging reference for the Armory (steel racks, tiers of leaning long guns).
 - Film stills from *The Matrix* (1999), © Warner Bros.: staging reference for the Dojo (timber hall, paper screens, tatami, alcove, sparring clothes).
