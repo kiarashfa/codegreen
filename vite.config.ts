@@ -205,7 +205,11 @@ function sitePlugin(): Plugin {
       writeFileSync(
         resolve(outDir, '404.html'),
         render(
-          { path: '/404', title: `${SITE.name} · Not Found`, description: SITE.description },
+          {
+            path: '/404',
+            title: `Not found · ${SITE.name}`,
+            description: 'There is no page at this address.',
+          },
           { noindex: true },
         ),
       );

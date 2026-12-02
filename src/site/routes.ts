@@ -152,7 +152,11 @@ export function getRouteMeta(pathname: string): RouteMeta {
   byPath ??= new Map(allRoutes().map((route) => [route.path, route]));
   const key = pathname.length > 1 ? pathname.replace(/\/+$/, '') : pathname;
   return (
-    byPath.get(key) ?? { path: key, title: pageTitle('Not Found'), description: SITE.description }
+    byPath.get(key) ?? {
+      path: key,
+      title: `Not found · ${SITE.name}`,
+      description: 'There is no page at this address.',
+    }
   );
 }
 
