@@ -100,6 +100,7 @@ function headBlock(base: string, page: PageMeta, opts: { noindex?: boolean } = {
       ? '<meta name="robots" content="noindex" />'
       : `<link rel="canonical" href="${url}" />`,
     `<meta name="theme-color" content="${SITE.themeColor}" />`,
+    `<link rel="icon" href="${base}favicon.ico" sizes="32x32" />`,
     `<link rel="icon" type="image/svg+xml" href="${base}favicon.svg" />`,
     `<link rel="apple-touch-icon" href="${base}apple-touch-icon.png" />`,
     `<link rel="manifest" href="${base}site.webmanifest" />`,
@@ -120,27 +121,6 @@ function headBlock(base: string, page: PageMeta, opts: { noindex?: boolean } = {
     `<meta name="twitter:image:alt" content="${imageAlt}" />`,
   ];
   return [HEAD_START, ...lines, HEAD_END].join('\n    ');
-}
-
-function webManifest(base: string): string {
-  return JSON.stringify(
-    {
-      name: SITE.name,
-      short_name: SITE.name,
-      description: SITE.description,
-      start_url: base,
-      scope: base,
-      display: 'standalone',
-      background_color: SITE.themeColor,
-      theme_color: SITE.themeColor,
-      icons: [
-        { src: `${base}icon-192.png`, sizes: '192x192', type: 'image/png' },
-        { src: `${base}icon-512.png`, sizes: '512x512', type: 'image/png' },
-      ],
-    },
-    null,
-    2,
-  );
 }
 
 function sitemap(base: string, pages: PageMeta[]): string {
@@ -172,7 +152,6 @@ function sitemap(base: string, pages: PageMeta[]): string {
  *
  * - the shared <head> (title, description, canonical, icons, manifest, Open
  *   Graph/Twitter tags), injected into index.html in dev and build;
- * - `site.webmanifest`, with every path run through the base;
  * - at build: one prerendered HTML file per real route (`operator/index.html`,
  *   `sanctuary/pod-bay/index.html`, …) carrying that page's own title and
  *   description, so GitHub Pages answers deep links with 200 and link previews
@@ -196,14 +175,7 @@ function sitePlugin(): Plugin {
         headBlock(base, { path: '/', title: SITE.title, description: SITE.description }),
       );
     },
-    configureServer(server) {
-      server.middlewares.use('/site.webmanifest', (_req, res) => {
-        res.setHeader('Content-Type', 'application/manifest+json');
-        res.end(webManifest(base));
-      });
-    },
     generateBundle() {
-      this.emitFile({ type: 'asset', fileName: 'site.webmanifest', source: webManifest(base) });
       this.emitFile({
         type: 'asset',
         fileName: 'robots.txt',
