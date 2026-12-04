@@ -13,7 +13,7 @@ const linkClass = 'inline-block py-1 text-phosphor/60 transition-colors hover:te
 export function SiteFooter() {
   return (
     <footer className="border-t border-phosphor/20 bg-terminal/85">
-      <div className="mx-auto w-full max-w-6xl px-4 py-3 text-[11px] leading-relaxed text-phosphor/50 sm:px-6">
+      <div className="mx-auto w-full max-w-6xl px-4 py-3 text-[11px] leading-relaxed text-phosphor/55 sm:px-6">
         <p>
           {SITE.name} is an unofficial, non-commercial fan tribute to{' '}
           <span className="text-phosphor/70">The Matrix</span> trilogy, created by the Wachowskis.

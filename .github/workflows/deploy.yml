@@ -30,6 +30,16 @@ jobs:
       # HTML file per route plus a 404.html, sitemap, robots.txt, and manifest.
       - run: npm run build
 
+      - name: Browser tests
+        run: npm run test:e2e
+
+      - uses: actions/upload-artifact@v7
+        if: failure()
+        with:
+          name: playwright-report
+          path: tests/e2e/.report/
+          retention-days: 7
+
       - uses: actions/upload-pages-artifact@v5
         with:
           path: dist
