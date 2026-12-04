@@ -26,6 +26,8 @@ jobs:
 
       - run: npm ci
 
+      - run: npm run check
+
       # The build serves from SITE.basePath (src/site/config.ts) and writes one
       # HTML file per route plus a 404.html, sitemap, robots.txt, and manifest.
       - run: npm run build

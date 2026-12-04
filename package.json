@@ -4,11 +4,15 @@
   "version": "1.1.0",
   "description": "ConStyx is an unofficial, non-commercial fan tribute to The Matrix trilogy: the browser reimagined as an operator terminal.",
   "type": "module",
+  "engines": {
+    "node": ">=26"
+  },
   "scripts": {
     "dev": "vite",
     "build": "tsc -b && vite build",
     "preview": "vite preview",
     "brand": "node scripts/brand/brand.ts",
+    "check": "tsc -b && npm run format:check",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "test:e2e": "playwright test --config tests/e2e/playwright.config.ts"
